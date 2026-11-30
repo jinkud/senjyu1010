@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENJYU FAN CLUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Shippori+Mincho+B1:wght@600;800&family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--deep:#f4f5f7;--panel:#ffffff;--line:#e2e4e9;--ink:#111217;--muted:#5c626d;--silver:#2d3138;
+--chrome:linear-gradient(180deg,#6b717b 0%,#1c1e23 42%,#9aa0a9 58%,#2b2e34 100%);
+--btn:linear-gradient(180deg,#3a3e46 0%,#0f1013 55%,#2c2f36 100%);
+--holo:linear-gradient(100deg,#c9f1ff,#e6d3ff 35%,#fff3c4 65%,#c9ffe9)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho B1","Yu Mincho",serif;font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lat{font-family:Unbounded,sans-serif;font-weight:600}
+a{color:#1f56c7}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;padding:6px max(5vw,16px)}
+.nav img{height:44px;display:block}
+.nav .sp{flex:1}
+.nav a.back{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;min-height:44px;display:flex;align-items:center}
+main{max-width:1100px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 80px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.hero h1{font:800 clamp(34px,6vw,64px)/1.05 Unbounded,sans-serif;margin-bottom:14px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:56ch}
+.count{display:inline-flex;align-items:baseline;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 16px;margin-bottom:22px;color:var(--muted);font-size:14px}
+.count b{font:800 20px Unbounded,sans-serif;color:var(--ink)}
+.perks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.perks li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;position:relative}
+.perks li::before{content:"";position:absolute;inset:-1px -1px auto;height:2px;background:var(--holo);border-radius:8px 8px 0 0}
+.perks b{display:block;font-size:17px}
+.perks span{color:var(--muted);font-size:15px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,30px)}
+.tabs{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #b9bec7;background:transparent;color:var(--ink);font:700 15px "M PLUS 1p",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--btn);color:#fff;border-color:#111217}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:16px "M PLUS 1p",sans-serif;color:var(--ink);background:#fff;border:1px solid #cfd3da;border-radius:6px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:140px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;font:700 16px "M PLUS 1p",sans-serif;text-decoration:none;border:1px solid #111217;background:var(--btn);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#b9bec7}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,a:focus-visible{outline:3px solid #1f56c7;outline-offset:2px}
+.msg{min-height:1.5em;margin:0;font-size:14px}
+.msg.err{color:#c2185b}.msg.ok{color:#11804f}
+.small{font-size:14px;color:var(--muted)}
+.linkbtn{background:none;border:0;color:#1f56c7;font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px}
+/* member area */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:22px}
+.top h2{font-size:clamp(26px,4vw,36px);flex:1}
+.card-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+.card{position:relative;aspect-ratio:1.586;border-radius:18px;overflow:hidden;padding:clamp(16px,3vw,26px);color:#0a0a0c;
+ background:linear-gradient(135deg,#f6f8fb 0%,#c3c8d0 28%,#fdfdfd 46%,#8e949e 70%,#e9ecf1 100%);box-shadow:0 18px 40px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.6)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,var(--c,#bfe9ff) 50%,transparent 70%);opacity:.35;mix-blend-mode:multiply}
+.card::after{content:"";position:absolute;inset:0;background:var(--holo);opacity:.18;mix-blend-mode:overlay}
+.card>*{position:relative;z-index:1}
+.card .logo{position:absolute;right:clamp(12px,3vw,22px);top:clamp(10px,2vw,16px);height:38%}
+.card .t{font:800 clamp(11px,1.6vw,14px)/1.2 Unbounded,sans-serif;letter-spacing:.04em}
+.card .no{position:absolute;left:clamp(16px,3vw,26px);bottom:clamp(44px,8vw,70px);font:800 clamp(22px,4.4vw,38px)/1 Unbounded,sans-serif}
+.card .nm{position:absolute;left:clamp(16px,3vw,26px);right:clamp(16px,3vw,26px);bottom:clamp(14px,3vw,24px);display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:clamp(13px,2vw,17px)}
+.card .nm span:last-child{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--c);border:1px solid rgba(0,0,0,.4);display:inline-block}
+.list{display:grid;gap:14px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.item .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:4px}
+.item .k{font-weight:800;color:var(--silver)}
+.item h3{font-family:"M PLUS 1p",sans-serif;font-size:18px;margin:2px 0 6px}
+.item p{margin:0;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.ticket{border-color:#2b2e34;background:#f7f8fa}
+.ticket .k{color:#111217}
+.vframe{position:relative;aspect-ratio:16/9;margin-top:10px;border-radius:6px;overflow:hidden;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.empty{color:var(--muted);padding:20px 0}
+.adm-row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:800px){.hero,.card-wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a href="index.html"><img src="img/logo-s-d.png" alt="SENJYU トップへ" width="56" height="49"></a><span class="sp"></span><a class="back" href="index.html">公式サイトへ</a></div></header>
+<main>
+  <p id="boot" class="small">読み込み中…</p>
+
+  <!-- logged out -->
+  <section id="v-out" hidden>
+    <div class="hero">
+      <div>
+        <h1><span class="chrome">SENJYU<br>FAN CLUB</span></h1>
+        <p class="lead">SENJYUの公式ファンクラブ。入会金・年会費は無料です。メールアドレスだけで登録できます。</p>
+        <p class="count" id="count" hidden>ただいまの会員数 <b id="countN"></b> 人</p>
+        <ul class="perks">
+          <li><b>デジタル会員証</b><span>会員番号と推しメン入りのクロームカード。メンバーカラーに光ります。</span></li>
+          <li><b>会員限定ブログ・動画</b><span>ここでしか見られない投稿と、ライブ映像・メイキング。</span></li>
+          <li><b>チケット先行・限定お知らせ</b><span>一般発売より先に、ライブやイベントの受付をご案内します。</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true" data-auth="up" type="button">新規入会</button>
+          <button class="tab" role="tab" aria-selected="false" data-auth="in" type="button">ログイン</button>
+        </div>
+        <form id="f-auth" novalidate>
+          <label>メールアドレス<input id="a-email" type="email" autocomplete="email" required></label>
+          <label>パスワード（8文字以上）<input id="a-pass" type="password" autocomplete="new-password" minlength="8" required></label>
+          <p class="msg" id="a-msg" aria-live="polite"></p>
+          <button class="btn" id="a-btn" type="submit">無料で入会する</button>
+          <button class="linkbtn" id="a-forgot" type="button" hidden>パスワードを忘れた方</button>
+          <p class="small" id="a-note">登録後に確認メールが届きます。メール内のリンクを押してから、ここでログインしてください。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- password recovery -->
+  <section id="v-reset" hidden>
+    <div class="box" style="max-width:520px">
+      <h2 style="margin-bottom:14px">新しいパスワード</h2>
+      <form id="f-reset" novalidate>
+        <label>新しいパスワード（8文字以上）<input id="r-pass" type="password" autocomplete="new-password" minlength="8" required></label>
+        <p class="msg" id="r-msg" aria-live="polite"></p>
+        <button class="btn" type="submit">変更する</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- profile setup -->
+  <section id="v-setup" hidden>
+    <div class="box" style="max-width:560px">
+      <h2 style="margin-bottom:8px">会員証をつくる</h2>
+      <p class="small" style="margin:0 0 18px">ニックネームと推しメンを選ぶと、会員番号が発行されます。</p>
+      <form id="f-setup" novalidate>
+        <label>ニックネーム（30文字まで）<input id="s-nick" maxlength="30" required autocomplete="nickname"></label>
+        <label>推しメン<select id="s-oshi"></select></label>
+        <p class="msg" id="s-msg" aria-live="polite"></p>
+        <button class="btn" type="submit">会員証を発行する</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- member area -->
+  <section id="v-in" hidden>
+    <div class="top">
+      <h2><span class="chrome" id="hello"></span></h2>
+      <button class="btn ghost sm" id="logout" type="button">ログアウト</button>
+    </div>
+    <div class="tabs" role="tablist" id="mtabs"></div>
+
+    <div data-pane="card">
+      <div class="card-wrap">
+        <div class="card" id="card">
+          <span class="t">SENJYU OFFICIAL FAN CLUB</span>
+          <img class="logo" src="img/logo-s-d.png" alt="">
+          <div class="no" id="c-no"></div>
+          <div class="nm"><span id="c-nick"></span><span><i class="dot"></i><span id="c-oshi"></span></span></div>
+        </div>
+        <div class="box">
+          <h3 style="margin-bottom:6px">会員情報</h3>
+          <p class="small" style="margin:0 0 14px">入会日：<span id="c-since"></span></p>
+          <form id="f-edit" novalidate>
+            <label>ニックネーム<input id="e-nick" maxlength="30" required></label>
+            <label>推しメン<select id="e-oshi"></select></label>
+            <p class="msg" id="e-msg" aria-live="polite"></p>
+            <button class="btn sm" type="submit">保存する</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div data-pane="news" hidden><div class="list" id="l-news"></div></div>
+    <div data-pane="blog" hidden><div class="list" id="l-blog"></div></div>
+    <div data-pane="video" hidden><div class="list" id="l-video"></div></div>
+    <div data-pane="admin" hidden>
+      <div class="box" style="margin-bottom:22px">
+        <h3 style="margin-bottom:14px">新しく投稿する</h3>
+        <form id="f-post" novalidate>
+          <div class="row2">
+            <label>種類<select id="p-kind"><option value="notice">お知らせ</option><option value="ticket">チケット先行</option><option value="blog">ブログ</option><option value="video">動画</option></select></label>
+            <label>日付（公演日など・任意）<input id="p-date" type="date"></label>
+          </div>
+          <label>タイトル<input id="p-title" maxlength="120" required></label>
+          <label>本文<textarea id="p-body" maxlength="10000"></textarea></label>
+          <label>YouTubeのURL（動画のとき）<input id="p-video" placeholder="https://www.youtube.com/watch?v=..."></label>
+          <p class="msg" id="p-msg" aria-live="polite"></p>
+          <button class="btn" type="submit">公開する</button>
+        </form>
+      </div>
+      <h3 style="margin-bottom:12px">投稿一覧</h3>
+      <div class="list" id="l-admin"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const SB_URL='https://gsyimglkeguawpsgwigm.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdzeWltZ2xrZWd1YXdwc2d3aWdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMjI4NTQsImV4cCI6MjExMTU5ODg1NH0.xtetyxZZ9fYU4OEvpF27MnWrWOdGyK8EM_JvXzgpq-Y';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OSHI=[['RiNA','#f2f4f8'],['HINATA','#5b7cff'],['謳歌','#a66bff'],['Cocoa','#2fbf71'],['MEIKO','#ffd23f'],['Ruura','#7fd0ff'],['箱推し','#c9ced6']];
+const OC=Object.fromEntries(OSHI);
+const KIND={notice:'お知らせ',ticket:'チケット先行',blog:'ブログ',video:'動画'};
+const opts=OSHI.map(([n])=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+$('#s-oshi').innerHTML=opts;$('#e-oshi').innerHTML=opts;
+
+if(!window.supabase){$('#boot').textContent='読み込みに失敗しました。通信環境を確認して再読み込みしてください。';}
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+let user=null,me=null,isAdmin=false,posts=[],recovering=false;
+
+const show=id=>{for(const v of['#v-out','#v-reset','#v-setup','#v-in'])$(v).hidden=v!==id;$('#boot').hidden=true};
+const say=(el,t,ok)=>{el.textContent=t;el.className='msg '+(ok?'ok':'err')};
+const fmtD=d=>{if(!d)return'';const x=new Date(d);return `${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,'0')}.${String(x.getDate()).padStart(2,'0')}`};
+const jp=e=>{const m=(e&&e.message)||'';
+ if(/Invalid login/i.test(m))return'メールアドレスかパスワードが違います。';
+ if(/not confirmed/i.test(m))return'メールの確認がまだです。届いたメールのリンクを押してください。';
+ if(/already registered/i.test(m))return'このメールアドレスは登録済みです。ログインしてください。';
+ if(/rate limit|security purposes/i.test(m))return'短時間に操作が集中しました。少し時間をおいてお試しください。';
+ if(/Password should/i.test(m))return'パスワードは8文字以上にしてください。';
+ return'エラーが発生しました：'+m};
+
+/* ---- auth form ---- */
+let mode='up';
+const setMode=m=>{mode=m;document.querySelectorAll('[data-auth]').forEach(b=>b.setAttribute('aria-selected',b.dataset.auth===m));
+ $('#a-btn').textContent=m==='up'?'無料で入会する':'ログイン';$('#a-forgot').hidden=m==='up';$('#a-note').hidden=m!=='up';
+ $('#a-pass').autocomplete=m==='up'?'new-password':'current-password';$('#a-msg').textContent=''};
+document.querySelectorAll('[data-auth]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.auth)));
+$('#f-auth').addEventListener('submit',async ev=>{ev.preventDefault();if(!sb)return;
+ const email=$('#a-email').value.trim(),password=$('#a-pass').value,msg=$('#a-msg');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return say(msg,'メールアドレスを確認してください。');
+ if(password.length<8)return say(msg,'パスワードは8文字以上にしてください。');
+ $('#a-btn').disabled=true;
+ try{
+  if(mode==='up'){const{data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+   if(error)throw error;
+   if(data.session){say(msg,'登録しました。',1)}else{say(msg,'確認メールを送りました。メール内のリンクを押してから「ログイン」してください。',1);setMode('in');say(msg,'確認メールを送りました。メール内のリンクを押してからログインしてください。',1)}}
+  else{const{error}=await sb.auth.signInWithPassword({email,password});if(error)throw error}
+ }catch(e){say(msg,jp(e))}finally{$('#a-btn').disabled=false}});
+$('#a-forgot').addEventListener('click',async()=>{const email=$('#a-email').value.trim(),msg=$('#a-msg');
+ if(!email)return say(msg,'メールアドレスを入力してから押してください。');
+ const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ error?say(msg,jp(error)):say(msg,'パスワード再設定のメールを送りました。',1)});
+$('#f-reset').addEventListener('submit',async ev=>{ev.preventDefault();const p=$('#r-pass').value,msg=$('#r-msg');
+ if(p.length<8)return say(msg,'8文字以上にしてください。');
+ const{error}=await sb.auth.updateUser({password:p});if(error)return say(msg,jp(error));
+ recovering=false;say(msg,'変更しました。',1);setTimeout(route,800)});
+
+/* ---- setup / edit ---- */
+$('#f-setup').addEventListener('submit',async ev=>{ev.preventDefault();const nickname=$('#s-nick').value.trim(),oshi=$('#s-oshi').value,msg=$('#s-msg');
+ if(!nickname)return say(msg,'ニックネームを入力してください。');
+ const{error}=await sb.from('fc_members').insert({id:user.id,nickname,oshi});if(error)return say(msg,jp(error));route()});
+$('#f-edit').addEventListener('submit',async ev=>{ev.preventDefault();const nickname=$('#e-nick').value.trim(),oshi=$('#e-oshi').value,msg=$('#e-msg');
+ if(!nickname)return say(msg,'ニックネームを入力してください。');
+ const{data,error}=await sb.from('fc_members').update({nickname,oshi}).eq('id',user.id).select().single();if(error)return say(msg,jp(error));
+ me=data;drawCard();say(msg,'保存しました。',1)});
+$('#logout').addEventListener('click',async()=>{await sb.auth.signOut()});
+
+/* ---- member area ---- */
+const PANES=[['card','会員証'],['news','お知らせ・先行'],['blog','ブログ'],['video','動画']];
+let pane='card';
+const drawTabs=()=>{const list=isAdmin?[...PANES,['admin','管理']]:PANES;
+ $('#mtabs').innerHTML=list.map(([k,l])=>`<button class="tab" role="tab" type="button" data-p="${k}" aria-selected="${k===pane}">${l}</button>`).join('');
+ document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==pane)};
+$('#mtabs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;pane=b.dataset.p;drawTabs()});
+const drawCard=()=>{const c=OC[me.oshi]||'#c9ced6';$('#card').style.setProperty('--c',c);
+ $('#c-no').textContent='No. '+String(me.member_no).padStart(6,'0');$('#c-nick').textContent=me.nickname;$('#c-oshi').textContent=me.oshi;
+ $('#c-since').textContent=fmtD(me.created_at);$('#e-nick').value=me.nickname;$('#e-oshi').value=me.oshi;$('#hello').textContent=me.nickname+' さん'};
+const itemHTML=(p,adm)=>`<article class="item ${p.kind==='ticket'?'ticket':''}"><div class="meta"><span class="k">${esc(KIND[p.kind])}</span><time>${esc(fmtD(p.published_at))}</time>${p.event_date?`<span>開催日 ${esc(fmtD(p.event_date))}</span>`:''}</div>
+<h3>${esc(p.title)}</h3>${p.body?`<p>${esc(p.body)}</p>`:''}${p.video_id&&!adm?`<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${esc(p.video_id)}" title="${esc(p.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`:''}
+${adm?`<div class="adm-row" style="margin-top:10px"><span class="small">${p.video_id?'動画ID '+esc(p.video_id):''}</span><button class="btn ghost sm" type="button" data-del="${esc(p.id)}">削除</button></div>`:''}</article>`;
+const drawPosts=()=>{const by=k=>posts.filter(p=>k.includes(p.kind));const em='<p class="empty">まだ投稿はありません。</p>';
+ const n=by(['notice','ticket']);$('#l-news').innerHTML=n.length?n.map(p=>itemHTML(p)).join(''):em;
+ const b=by(['blog']);$('#l-blog').innerHTML=b.length?b.map(p=>itemHTML(p)).join(''):em;
+ const v=by(['video']);$('#l-video').innerHTML=v.length?v.map(p=>itemHTML(p)).join(''):em;
+ if(isAdmin)$('#l-admin').innerHTML=posts.length?posts.map(p=>itemHTML(p,1)).join(''):em};
+const loadPosts=async()=>{const{data,error}=await sb.from('fc_posts').select('*').order('published_at',{ascending:false}).limit(200);if(!error)posts=data;drawPosts()};
+const vid=u=>{u=u.trim();if(!u)return null;const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,20})/);if(m)return m[1];return /^[A-Za-z0-9_-]{6,20}$/.test(u)?u:undefined};
+$('#f-post').addEventListener('submit',async ev=>{ev.preventDefault();const msg=$('#p-msg');
+ const title=$('#p-title').value.trim(),body=$('#p-body').value.trim(),kind=$('#p-kind').value,video_id=vid($('#p-video').value),event_date=$('#p-date').value||null;
+ if(!title)return say(msg,'タイトルを入力してください。');if(video_id===undefined)return say(msg,'YouTubeのURLを確認してください。');
+ if(kind==='video'&&!video_id)return say(msg,'動画のときはYouTubeのURLを入れてください。');
+ const{error}=await sb.from('fc_posts').insert({kind,title,body,video_id,event_date});if(error)return say(msg,jp(error));
+ ev.target.reset();say(msg,'公開しました。',1);loadPosts()});
+$('#l-admin').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;
+ if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='本当に削除';setTimeout(()=>{b.dataset.confirm='';b.textContent='削除'},3000);return}
+ const{error}=await sb.from('fc_posts').delete().eq('id',b.dataset.del);if(!error)loadPosts()});
+
+/* ---- routing ---- */
+async function route(){
+ if(!sb)return;
+ if(recovering)return show('#v-reset');
+ const{data:{session}}=await sb.auth.getSession();user=session?.user||null;
+ if(!user){show('#v-out');
+  const{data}=await sb.rpc('fc_member_count');if(typeof data==='number'&&data>0){$('#countN').textContent=data.toLocaleString();$('#count').hidden=false}return}
+ const{data:m}=await sb.from('fc_members').select('*').eq('id',user.id).maybeSingle();me=m;
+ if(!me){show('#v-setup');return}
+ const{data:a}=await sb.from('fc_admins').select('user_id').eq('user_id',user.id).maybeSingle();isAdmin=!!a;
+ drawCard();drawTabs();show('#v-in');loadPosts();
+}
+if(sb){sb.auth.onAuthStateChange((evt)=>{if(evt==='PASSWORD_RECOVERY')recovering=true;setTimeout(route,0)});route()}
+}
+</script>
+</body>
+</html>

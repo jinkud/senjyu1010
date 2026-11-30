@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENJYU 公式サイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Shippori+Mincho+B1:wght@600;800&family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ロゴと同じ、黒地に磨いたクローム。祈りの静けさとクラブの鋭さ。
+   IDEA: 未来の三十三間堂 ― 34本の銀の柱が奥へ続く大殿、その中心にSENJYUの光輪とロゴ。
+   PICTURE: 透視図の大殿、並ぶ銀の観音、回る千の手、ロゴと同じ四芒星のきらめき。
+   COLOUR and TYPE: 黒・クローム銀、差し色は衣装のホログラム。Unbounded + Zen Kaku Gothic New 900。
+   LAYOUT: 大殿 → SENJYU → SENJYUとは → プロフィール → スケジュール → メンバー → ブログ → お仕事依頼。 */
+:root{color-scheme:light;--bg:#ffffff;--deep:#f4f5f7;--panel:#ffffff;--line:#e2e4e9;--ink:#111217;--muted:#5c626d;--silver:#2d3138;
+--chrome:linear-gradient(180deg,#6b717b 0%,#1c1e23 42%,#9aa0a9 58%,#2b2e34 100%);
+--btn:linear-gradient(180deg,#3a3e46 0%,#0f1013 55%,#2c2f36 100%);
+--holo:linear-gradient(100deg,#c9f1ff,#e6d3ff 35%,#fff3c4 65%,#c9ffe9)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho B1","Yu Mincho",serif;font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lat{font-family:Unbounded,sans-serif;font-weight:600}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h2 .lat{font-size:15px;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+h3{font-size:20px}
+a{color:#1f56c7}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px);border-top:1px solid var(--line)}
+.alt{background:var(--deep)}
+.lead{color:var(--muted);max-width:64ch;margin:0 0 28px}
+.star{display:inline-block;width:14px;height:14px;background:var(--chrome);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);vertical-align:middle}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+.logo img{display:block;height:46px;width:auto}
+.nav nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;min-height:44px;display:flex;align-items:center;border-radius:999px;font-weight:700;font-size:15px}
+.nav nav a:hover,.nav nav a:focus-visible{background:var(--panel)}
+/* hero */
+.hall{position:relative;height:clamp(320px,56vw,640px);background:#f4f5f7;overflow:hidden}
+.hall svg{position:absolute;inset:0;width:100%;height:100%}
+.hall .mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:74%;width:auto;max-width:84%;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,0,0,.18))}
+.halo{transform-origin:600px 260px;animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.halo{animation:none}}
+.title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-items:center;padding:clamp(28px,4vw,52px) max(5vw,16px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(120% 140% at 50% 0,#ffffff,#f1f2f5 70%)}
+.title h1{font-size:clamp(44px,6.4vw,84px);line-height:1;letter-spacing:-.01em}
+.title h1 .lat{font-weight:800}
+.title h1 small{display:block;font:400 clamp(13px,1.4vw,16px)/1.3 Unbounded,sans-serif;margin-top:14px;color:var(--muted)}
+.title p{margin:0 0 16px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;font:700 16px "M PLUS 1p",sans-serif;text-decoration:none;border:1px solid #111217;background:var(--btn);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#b9bec7}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #1f56c7;outline-offset:2px}
+/* about */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;position:relative}
+.card::before{content:"";position:absolute;inset:-1px -1px auto;height:2px;background:var(--holo);border-radius:6px 6px 0 0}
+.card h3{margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+.goal{margin-top:20px;font-size:clamp(20px,3vw,26px);font-weight:900}
+/* profile */
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.tl{list-style:none;margin:0;padding:0;border-left:1px solid #b9bec7}
+.tl li{position:relative;padding:0 0 22px 26px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:15px;height:15px;background:var(--chrome);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.tl time{font:400 14px Unbounded,sans-serif;color:var(--muted)}
+.tl strong{display:block;font-size:17px;line-height:1.5}
+.tl span{color:var(--muted)}
+.hist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 36px}
+.yr>b{display:block;font:800 clamp(32px,4vw,44px)/1 Unbounded,sans-serif;margin-bottom:12px}
+.tl a{color:var(--ink);text-decoration-color:#b9bec7;text-underline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+.fact b{display:block;font:400 clamp(26px,4vw,36px)/1.1 Unbounded,sans-serif;white-space:nowrap}
+.fact span{color:var(--muted);font-size:14px}
+.vids{padding-left:1.2em;color:var(--muted);margin:8px 0 0}
+/* schedule */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #b9bec7;background:transparent;color:var(--ink);font:700 15px "M PLUS 1p",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--btn);color:#fff;border-color:#111217}
+.ev{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 24px;padding:22px 0;border-top:1px solid var(--line)}
+.ev time{font:400 30px/1 Unbounded,sans-serif;white-space:nowrap}
+.ev time small{display:block;font:700 14px "M PLUS 1p",sans-serif;color:var(--muted);margin-top:8px}
+.ev h3{margin:4px 0 6px}
+.meta{color:var(--muted);margin:0}
+.kind{font-size:13px;font-weight:700;color:var(--silver)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid #9aa0aa;color:var(--silver);white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+/* members */
+.members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.mem{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.mem figure{margin:0;position:relative;background:#e9ebef}
+.mem figure img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 0}
+.mem figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c)}
+.mem .badge{position:absolute;top:12px;left:12px;font-size:13px;font-weight:900;padding:4px 12px;border-radius:999px;background:#0a0a0c;color:#fff;border:1px solid var(--c)}
+.mem>div{padding:18px 20px 22px}
+.mem h3{font:400 26px/1.2 Unbounded,sans-serif}
+.mem h3 small{font:700 15px "M PLUS 1p",sans-serif;color:var(--muted);margin-left:8px}
+.mem dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:4px 10px;margin:12px 0 0;font-size:15px}
+.mem dt{color:var(--muted)}
+.mem dd{margin:0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);border:1px solid #888;margin-right:6px;vertical-align:-1px}
+/* blog */
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.post{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}
+.post .by{font-size:14px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.post .by b{color:var(--silver)}
+.post h3{margin:8px 0;font-size:21px}
+.post p{margin:0 0 8px;color:var(--muted)}
+.post summary{cursor:pointer;color:#1f56c7;font-weight:700;min-height:44px;display:flex;align-items:center}
+.post details p{color:var(--ink)}
+/* contact */
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.vid{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.vid .scr{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 120% at 50% 30%,#ffffff,#e4e6ea 75%);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.vid .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{width:68px;height:68px;border-radius:50%;background:var(--btn);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.vid .play::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.vid .rank{position:absolute;top:10px;left:12px;font:800 22px Unbounded,sans-serif}
+.vid .kind2{position:absolute;top:12px;right:12px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid #9aa0aa;color:var(--silver)}
+.vid>div{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vid h3{font-family:"M PLUS 1p",sans-serif;font-size:17px;line-height:1.5}
+.vid .meta a{font-weight:700}
+@media(max-width:900px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.vgrid{grid-template-columns:1fr}}
+.fc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.fc h2{font-family:Unbounded,sans-serif;font-weight:800}
+.fcard{aspect-ratio:1.586;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(135deg,#f6f8fb 0%,#c3c8d0 28%,#fdfdfd 46%,#8e949e 70%,#e9ecf1 100%);box-shadow:0 18px 40px rgba(0,0,0,.22);color:#0a0a0c;padding:22px;transform:rotate(-3deg)}
+.fcard::after{content:"";position:absolute;inset:0;background:var(--holo);opacity:.22;mix-blend-mode:overlay}
+.fcard img{position:absolute;right:18px;top:14px;height:40%}
+.fcard b{position:relative;z-index:1;display:block;font:800 13px Unbounded,sans-serif}
+.fcard i{position:absolute;left:22px;bottom:22px;z-index:1;font:800 clamp(22px,3.4vw,34px) Unbounded,sans-serif;font-style:normal}
+.perk{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.perk li{padding-left:24px;position:relative}
+.perk li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;background:var(--chrome);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+@media(max-width:800px){.fc{grid-template-columns:1fr}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px}
+.cside ul{padding-left:1.2em;color:var(--muted)}
+form{display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+label i{font-style:normal;color:#c2185b;margin-left:4px;white-space:nowrap}
+input,select,textarea{font:16px "M PLUS 1p",sans-serif;color:var(--ink);background:var(--panel);border:1px solid #cfd3da;border-radius:6px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:150px;resize:vertical}
+.err{color:#c2185b;font-size:14px;min-height:1em;margin:0}
+#out{display:none;background:var(--panel);border:1px solid #1f56c7;border-radius:6px;padding:20px}
+#out pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f7;padding:14px;border-radius:6px;font:14px/1.6 "M PLUS 1p",sans-serif;max-height:320px;overflow:auto}
+footer{padding:40px max(5vw,16px);border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+footer img{height:72px;width:auto;margin-bottom:10px}
+@media(max-width:900px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}.cgrid,.prof{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .title,.trio,.posts,.row2,.members{grid-template-columns:1fr}.title{text-align:center}.title .btns{justify-content:center}
+  .ev{grid-template-columns:1fr}.ev time{font-size:24px}.ev time small{display:inline;margin-left:8px}
+  .nav{flex-wrap:wrap;gap:0}.nav nav{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="#top"><img src="img/logo-s-d.png" alt="SENJYU" width="56" height="49"></a>
+  <nav aria-label="メインメニュー">
+    <a href="#about">SENJYUとは</a><a href="#profile">プロフィール</a><a href="#movie">ムービー</a><a href="#schedule">スケジュール</a><a href="#members">メンバー</a><a href="#blog">ブログ</a><a href="#fanclub">FANCLUB</a><a href="#work">お仕事依頼</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="hall" role="img" aria-label="銀色の柱が奥へ続く未来の三十三間堂。両側に観音像が並び、中央で千の手の光輪が回り、その中心にSENJYUのロゴ。"><svg id="hall" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice"></svg><img class="mark" src="img/logo-d.png" alt=""></div>
+
+<section class="title">
+  <h1><span class="chrome lat">SENJYU</span><small>Sign Dance × Techno Pop</small></h1>
+  <div>
+    <p>聴こえる4人と、ろう者2人。6人・12本の手で、手話ダンスとテクノポップを届けるガールズグループ。</p>
+    <div class="btns"><a class="btn" href="#members">メンバーを見る</a><a class="btn ghost" href="#work">お仕事のご依頼</a></div>
+  </div>
+</section>
+
+<section class="band" id="about"><div class="wrap">
+  <h2><span class="chrome">SENJYUとは</span><span class="lat">ABOUT</span></h2>
+  <p class="lead">京都・三十三間堂に並ぶ千手観音。その千の手は、あらゆる声を受けとめ、救いを届けるための手です。SENJYUは、この祈りを未来の大殿に移し、手話とダンスで「音を目で見るライブ」をつくるグループ。聴こえる人にも、聴こえない人にも、同じ熱さで届くステージを目指しています。</p>
+  <div class="trio">
+    <div class="card"><h3>手話で踊る</h3><p>ダンスに手話を足すのではなく、手話を軸に振付をつくるUDダンスがルーツ。歌詞の意味が、手の動きそのものになります。</p></div>
+    <div class="card"><h3>聴こえる・聴こえないの架け橋</h3><p>聴者4人とろう者2人が、同じステージを一緒につくる。違いを分けずに、そのままひとつの表現にします。</p></div>
+    <div class="card"><h3>サイバーなテクノポップ</h3><p>EDM、テクノポップ、ボーカロイド文化の光と速さを、手話ダンスにのせて。未来のお寺で鳴る、新しいアイドルポップです。</p></div>
+  </div>
+  <p class="goal"><span class="star"></span> 目標は、聴覚障害のあるメンバーが所属するグループとしての<span class="chrome">メジャーデビュー</span>。</p>
+</div></section>
+
+<section class="band alt" id="profile"><div class="wrap">
+  <h2><span class="chrome">プロフィール</span><span class="lat">PROFILE</span></h2>
+  <p class="lead">SENJYUは、株式会社ユーディフル（UD ENTERTAINMENT）所属の手話ダンスチーム「UD DANCERS JAPAN」のメンバーが、新しい名前で再出発したグループです。UD DANCERS JAPANは、聴こえる・聴こえない関係なく共にパフォーマンスを創り上げる「日本初の架け橋型手話ダンスチーム」として、ディレクター北村仁とともに全国のイベント、ライブ、メディアで手話ダンスを発信してきました。</p>
+  <div class="prof">
+    <div>
+      <div class="facts">
+        <div class="fact"><b class="chrome">1500万</b><span>謳歌のInstagram動画「手話カフェ店員 謳歌」の再生数</span></div>
+        <div class="fact"><b class="chrome">500万</b><span>RuuraとMEIKOの「るーめい」YouTube、指文字手話ダンスの総再生数</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>パフォーマンス動画</h3>
+      <ul class="vids"><li>UPSTART「ミライヘ」</li><li>Official髭男dism「Subtitle」</li><li>MISIA「あなたにスマイル」（コラボ）</li><li>Gallllllliy × UD DANCERS JAPAN「手話GAL」（2026年2月）</li></ul>
+      <p class="meta" style="margin-top:16px">ディレクター：北村 仁（株式会社ユーディフル代表／「最大の手話融合のダンスレッスン」ギネス世界記録保持者）</p>
+    </div>
+  </div>
+  <h3 style="margin:44px 0 18px;font-size:clamp(24px,3vw,30px)"><span class="chrome">出演の経歴</span></h3>
+  <p class="meta" style="margin:-8px 0 24px">北村仁＆UD DANCERS JAPANとしての主な出演です。</p>
+  <div class="hist" id="hist"></div>
+</div></section>
+
+<section class="band" id="movie"><div class="wrap">
+  <h2><span class="chrome">ムービー</span><span class="lat">MOVIE</span></h2>
+  <p class="lead">YouTubeチャンネル「北村仁のユーディフルな日常」から、UD DANCERS JAPAN時代のパフォーマンスを。</p>
+  <div class="vgrid" id="vids"></div>
+  <p class="note"><a href="https://www.youtube.com/@JIN_UDDANCE">チャンネルをもっと見る</a></p>
+</div></section>
+
+<section class="band alt" id="schedule"><div class="wrap">
+  <h2><span class="chrome">スケジュール</span><span class="lat">SCHEDULE</span></h2>
+  <p class="lead">公演では手話と字幕でMCを届けます。</p>
+  <div class="chips" id="chips" role="group" aria-label="種類で絞り込む"></div>
+  <div id="events"></div>
+  <p class="note">掲載中の日程・会場はサンプルです。</p>
+</div></section>
+
+<section class="band alt" id="members"><div class="wrap">
+  <h2><span class="chrome">メンバー</span><span class="lat">MEMBERS</span></h2>
+  <p class="lead">聴者4人、ろう者2人の6人組。全員がJapan's Got Talent準決勝のステージを経験しています。</p>
+  <div class="members" id="mems"></div>
+</div></section>
+
+<section class="band" id="blog"><div class="wrap">
+  <h2><span class="chrome">ブログ</span><span class="lat">BLOG</span></h2>
+  <div class="chips" id="bchips" role="group" aria-label="カテゴリで絞り込む"></div>
+  <div class="posts" id="posts"></div>
+  <p class="note">記事はサンプルです。</p>
+</div></section>
+
+<section class="band" id="fanclub"><div class="wrap fc">
+  <div>
+    <h2><span class="chrome">SENJYU FAN CLUB</span></h2>
+    <p class="lead">入会金・年会費は無料。メールアドレスだけで登録できます。</p>
+    <ul class="perk"><li>デジタル会員証（会員番号・推しメン入り）</li><li>会員限定ブログ・動画</li><li>チケット先行・限定お知らせ</li></ul>
+    <div class="btns"><a class="btn" data-fc href="fanclub.html">無料で入会する</a><a class="btn ghost" data-fc href="fanclub.html">会員ログイン</a></div>
+  </div>
+  <div class="fcard" aria-hidden="true"><b>SENJYU OFFICIAL FAN CLUB</b><img src="img/logo-s-d.png" alt=""><i>No. 000001</i></div>
+</div></section>
+
+<section class="band alt" id="work"><div class="wrap cgrid">
+  <div class="cside">
+    <h2><span class="chrome">お仕事依頼</span><span class="lat">CONTACT</span></h2>
+    <p class="lead">ライブ・イベント出演、取材、手話ダンスのワークショップ・講演、コラボレーションのご相談を承ります。</p>
+    <ul>
+      <li>ろう者メンバーへの取材・出演時は、手話通訳の手配についてご相談ください。</li>
+      <li>返信まで数営業日いただく場合があります。</li>
+    </ul>
+    <p>宛先：<b>booking@senjyu.example</b>（仮のアドレスです）</p>
+  </div>
+  <div>
+    <form id="f" novalidate>
+      <div class="row2">
+        <label>会社名・団体名<input id="co" autocomplete="organization"></label>
+        <label><span>お名前<i>必須</i></span><input id="nm" autocomplete="name" required></label>
+      </div>
+      <div class="row2">
+        <label><span>メールアドレス<i>必須</i></span><input id="em" type="email" autocomplete="email" required></label>
+        <label>ご依頼の種類<select id="ty"><option>ライブ・イベント出演</option><option>メディア出演・取材</option><option>手話ダンスワークショップ・講演</option><option>CM・タイアップ</option><option>コラボレーション</option><option>その他</option></select></label>
+      </div>
+      <div class="row2">
+        <label>希望日・時期<input id="dt" placeholder="例：2027年3月中旬"></label>
+        <label>ご予算（任意）<input id="bd" placeholder="例：ご相談"></label>
+      </div>
+      <label><span>ご依頼内容<i>必須</i></span><textarea id="tx" required placeholder="会場・内容・出演人数のご希望などをお書きください"></textarea></label>
+      <p class="err" id="er" aria-live="polite"></p>
+      <div class="btns"><button class="btn" type="submit">内容を確認する</button><button class="btn ghost" type="reset">クリア</button></div>
+    </form>
+    <div id="out" aria-live="polite">
+      <h3 style="margin-bottom:8px">まだ送信されていません</h3>
+      <p style="margin-top:0;color:var(--muted)">下の内容をコピーして booking@senjyu.example 宛にメールでお送りください。</p>
+      <pre id="msg"></pre>
+      <div class="btns"><button class="btn" id="cp" type="button">内容をコピー</button><a class="btn ghost" id="ml" href="#">メールアプリで開く</a><button class="btn ghost" id="bk" type="button">修正する</button></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><img src="img/logo-s-d.png" alt="SENJYU"><br>© 2026 SENJYU<br>運営：株式会社ユーディフル（UD ENTERTAINMENT）</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const STAR='M0,-10 C1,-2 2,-1 10,0 C2,1 1,2 0,10 C-1,2 -2,1 -10,0 C-2,-1 -1,-2 0,-10Z';
+
+/* ---- hero: perspective hall of 34 silver pillars ---- */
+let s=`<defs>
+<linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b717b"/><stop offset=".45" stop-color="#1c1e23"/><stop offset=".6" stop-color="#a3a9b2"/><stop offset="1" stop-color="#2b2e34"/></linearGradient><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ebef"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9f1ff" stop-opacity=".35"/><stop offset=".6" stop-color="#bfe9ff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<symbol id="kn" viewBox="-12 -26 24 44" overflow="visible">
+${Array.from({length:11},(_,i)=>{const a=(-170+i*16)*Math.PI/180;return `<line x1="0" y1="-5" x2="${(Math.cos(a)*11).toFixed(1)}" y2="${(-5+Math.sin(a)*11).toFixed(1)}" stroke="url(#cr)" stroke-width="1"/>`}).join('')}
+<circle cy="-12" r="3" fill="url(#cr)"/><path d="M-4.5,-8 Q0,-10 4.5,-8 L7,13 L-7,13Z" fill="url(#cr)"/><rect x="-8.5" y="13" width="17" height="3" fill="#6b717b"/>
+</symbol></defs><rect width="1200" height="520" fill="url(#bgg)"/>`;
+const VX=600,VY=260;
+// floor & ceiling guide lines
+for(let i=-8;i<=8;i++){s+=`<line x1="${VX}" y1="${VY}" x2="${VX+i*120}" y2="520" stroke="#dfe2e7" stroke-width="1"/>`}
+s+=`<line x1="0" y1="0" x2="${VX}" y2="${VY}" stroke="#cfd3da"/><line x1="1200" y1="0" x2="${VX}" y2="${VY}" stroke="#cfd3da"/><line x1="0" y1="520" x2="${VX}" y2="${VY}" stroke="#cfd3da"/><line x1="1200" y1="520" x2="${VX}" y2="${VY}" stroke="#cfd3da"/>`;
+// 17 pillars a side = 34 pillars, 33 bays
+for(let i=16;i>=0;i--){const k=1/(1+i*.42),o=(.25+.75*k).toFixed(2);
+  for(const side of[-1,1]){const x=VX+side*620*k,top=VY-300*k,bot=VY+290*k,w=Math.max(2,14*k);
+    s+=`<rect x="${(x-w/2).toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${(bot-top).toFixed(1)}" fill="url(#cr)" opacity="${o}"/>`;
+    // kannon between pillars
+    const k2=1/(1+(i+.5)*.42),x2=VX+side*560*k2,sc=2.6*k2;
+    if(i<16)for(let j=0;j<3;j++){const xx=x2+side*(j-1)*18*sc*.6;s+=`<use href="#kn" x="${(xx-12*sc).toFixed(1)}" y="${(VY+250*k2-44*sc).toFixed(1)}" width="${(24*sc).toFixed(1)}" height="${(44*sc).toFixed(1)}" opacity="${(o*.85).toFixed(2)}"/>`}
+  }
+  s+=`<line x1="${VX-620*k}" y1="${VY-300*k}" x2="${VX+620*k}" y2="${VY-300*k}" stroke="#7a808a" stroke-width="${Math.max(1,6*k).toFixed(1)}" opacity="${(o*.6).toFixed(2)}"/>`;
+}
+s+=`<circle cx="${VX}" cy="${VY}" r="260" fill="url(#glow)"/>`;
+// thousand-hand halo
+let h=`<g class="halo">`;
+for(let i=0;i<72;i++){const a=i*5*Math.PI/180,r1=150,r2=200+(i%3)*16;
+  h+=`<line x1="${(VX+Math.cos(a)*r1).toFixed(1)}" y1="${(VY+Math.sin(a)*r1).toFixed(1)}" x2="${(VX+Math.cos(a)*r2).toFixed(1)}" y2="${(VY+Math.sin(a)*r2).toFixed(1)}" stroke="#3a3e46" stroke-width="1.2" opacity=".55"/>`;
+  if(i%6===0)h+=`<path d="${STAR}" fill="#2b2e34" transform="translate(${(VX+Math.cos(a)*(r2+14)).toFixed(1)} ${(VY+Math.sin(a)*(r2+14)).toFixed(1)}) scale(.9)"/>`}
+s+=h+`</g><circle cx="${VX}" cy="${VY}" r="240" fill="none" stroke="#2b2e34" stroke-width="1" opacity=".35"/><circle cx="${VX}" cy="${VY}" r="146" fill="#fff" opacity=".75"/>`;
+s+=`<text x="${VX}" y="${VY+70}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="210" letter-spacing="-6" fill="#000" opacity=".06">1010</text>`;
+// scattered sparkles
+[[90,70,1.4],[1110,90,1.8],[200,430,1],[1020,450,1.2],[380,40,.8],[840,500,.9],[60,300,.7],[1150,280,.8]].forEach(([x,y,c])=>{s+=`<path d="${STAR}" fill="#2b2e34" opacity=".8" transform="translate(${x} ${y}) scale(${c})"/>`});
+$('#hall').innerHTML=s;
+
+/* ---- members (UD ENTERTAINMENT 所属アーティスト一覧より) ---- */
+const M=[
+ {id:'RiNA',f:'rina',c:'#f2f4f8',col:'白',deaf:0,b:'4月7日',from:'神奈川県',h:'152cm',hb:'ダーツ',ig:'rina47ud'},
+ {id:'HINATA',f:'hinata',c:'#5b7cff',col:'青',deaf:0,b:'1月7日',from:'神奈川県',h:'156cm',hb:'編み物',ig:'hina_taud17'},
+ {id:'謳歌',ruby:'ouka',f:'ouka',c:'#a66bff',col:'紫',deaf:1,b:'12月15日',from:'福岡県',h:'160cm',hb:'ゲーム',ig:'ouka_s_'},
+ {id:'Cocoa',f:'cocoa',c:'#2fbf71',col:'緑',deaf:1,b:'8月6日',from:'神奈川県',h:'161cm',hb:'ゲーム、ダンス、グッズ集め',ig:'co2a_ud'},
+ {id:'MEIKO',f:'meiko',c:'#ffd23f',col:'黄色',deaf:0,b:'6月13日',from:'神奈川県',h:'155cm',hb:'推し活',ig:'ruumei_ud'},
+ {id:'Ruura',f:'ruura',c:'#7fd0ff',col:'水色',deaf:0,b:'9月27日',from:'神奈川県',h:'152cm',hb:'お風呂で歌うこと',ig:'ruumei_ud'}
+];
+$('#mems').innerHTML=M.map(m=>`<article class="mem" style="--c:${m.c}"><figure><img src="img/${m.f}.jpg" alt="${m.id}の全身写真。${m.col}の衣装" loading="lazy" width="640" height="960"><span class="badge">${m.deaf?'Deaf ろう者':'聴者'}</span></figure><div>
+<h3><span class="chrome">${m.id}</span>${m.ruby?`<small>${m.ruby}</small>`:''}</h3>
+<dl><dt>カラー</dt><dd><span class="dot"></span>${m.col}</dd><dt>誕生日</dt><dd>${m.b}</dd><dt>出身</dt><dd>${m.from}</dd><dt>身長</dt><dd>${m.h}</dd><dt>趣味</dt><dd>${m.hb}</dd>
+<dt>Instagram</dt><dd><a href="https://www.instagram.com/${m.ig}/">@${m.ig}</a></dd></dl></div></article>`).join('');
+
+/* ---- history (北村仁＆UD DANCERS JAPAN 出演歴、公開情報より) ---- */
+const H=[
+ ['2023','06.24','身体で聴こう音楽会 第268回定期コンサート','「手話とダンスで世界をつなぐ UD DANCE STAGE」','https://jpn.pioneer/ja/corp/sustainability/social/contribution/music/karadadekikou/archives/report/2023.php'],
+ ['2023','09.02','UD LIVE!! & UD DANCE SCHOOL発表会','平塚市中央公民館 大ホール',''],
+ ['2023','','Japan\'s Got Talent 準決勝進出','夢ダン特別賞',''],
+ ['2024','','手話ダンス甲子園 関東大会 優勝','UPSTART「ミライへ」を披露',''],
+ ['2024','11.30','デフリンピック1年前イベント in かながわ','UDダンスステージ（神奈川県主催）','https://www.pref.kanagawa.jp/docs/tz5/kanagawa_deaflympics/20241130_event.html'],
+ ['2025','08.16','アップサイクルフェス2025','川崎市コンベンションホール',''],
+ ['2025','09.06','UD LIVE 2025','ひらしん平塚文化芸術ホール／ギネス世界記録挑戦、来場956人','https://prtimes.jp/main/html/rd/p/000000007.000119749.html'],
+ ['2025','','デフリンピック丸ごと体感フェス','東京・東大和市／ゲスト出演',''],
+ ['2025','10.13','東京都スポーツフェスタ2025','スペシャル講師として出演',''],
+ ['2025','11.22','つなぐ〜音楽と手話ダンスが心を結ぶ〜','昭和音楽大学 スタジオ・リリエ／Showa Dream Bandと共演','https://shinyuri-art.com/event/music/54863'],
+ ['2026','08','UKiUKi After Party','湘南',''],
+ ['2026','10.31','スポナゴフェス2026','愛知／メインゲスト','https://www.kokuchpro.com/event/5bd186e5ecec614805c122ccbe704b46'],
+ ['2026','11.03','TOKYOみみカレッジ2026','日本大学文理学部キャンパス／メインステージ（東京都主催）','https://www.metro.tokyo.lg.jp/information/press/2026/10/2026100503'],
+ ['ほか','','D\'LIVE vol.21 KoyamaDrivingSchool チャリティーコンサート','CLUB CITTA\'',''],
+ ['ほか','','第28回 人権メッセージ展','出演','']
+];
+const yrs=[...new Set(H.map(x=>x[0]))];
+$('#hist').innerHTML=yrs.map(y=>`<div class="yr"><b class="chrome">${y==='ほか'?'OTHER':y}</b><ol class="tl">${H.filter(x=>x[0]===y).map(([,d,t,n,u])=>`<li>${d?`<time>${y}.${d}</time>`:''}<strong>${u?`<a href="${u}">${t}</a>`:t}</strong><span>${n}</span></li>`).join('')}</ol></div>`).join('');
+
+/* ---- movies: 並び順はVの配列順。再生数が分かったら並べ替える ---- */
+const V=[
+ {id:'NG3u4y7P1UE',t:'subtitle / Official髭男dism【UD DANCERS JAPAN MVバージョン】',k:'MV'},
+ {id:'VRQ7FpIIY3I',t:'【#手話で踊ってみた】subtitle / Official髭男dism 定点バージョン【UD DANCERS JAPAN】',k:'2023.09'},
+ {id:'l9IWNty2_ts',t:'【手話GAL】Gallllllliy × UD DANCERS JAPAN 手話ダンスに初挑戦したらヤバすぎた！！',k:'2026.02'},
+ {id:'2S4hVAtzmS8',t:'創聖のアクエリオン 手話ダンス bless4 with じんじん先生 & UD DANCERS JAPAN（選抜ギャルズ）',k:'コラボ'},
+ {id:'Sc3IAGQQ-3E',t:'【#手話で踊ってみた】AI STORY【Meico from UD DANCERS JAPAN】',k:'ソロ'},
+ {id:'8lCvUJokVxY',t:'指文字手話ダンス『やゆよ』【るーめい】',k:'Shorts',sh:1}
+];
+const EMBED=!/claude|anthropic|localhost|^$/.test(location.hostname);
+$('#vids').innerHTML=V.map((v,i)=>{const url=v.sh?`https://www.youtube.com/shorts/${v.id}`:`https://www.youtube.com/watch?v=${v.id}`;
+ const scr=EMBED?`<div class="scr"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${v.t}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+ :`<a class="scr" href="${url}" aria-label="${v.t}をYouTubeで再生"><span class="kind2">${v.k}</span><span class="play"></span></a>`;
+ return `<article class="vid">${scr}<div><h3>${v.t}</h3><p class="meta"><a href="${url}">YouTubeで見る</a></p></div></article>`}).join('');
+
+const FC_URL='fanclub.html';
+if(!EMBED)document.querySelectorAll('[data-fc]').forEach(a=>a.href=FC_URL);
+
+/* ---- schedule (sample) ---- */
+const E=[
+ {d:'2026-12-06',w:'日',k:'LIVE',t:'SENJYU お披露目公演「ZERO GATE」',p:'神奈川・平塚のホール',tm:'開場 17:30 / 開演 18:00',tg:['手話','字幕モニター']},
+ {d:'2026-12-13',w:'日',k:'EVENT',t:'みんなで踊ろう！手話ダンスワークショップ',p:'神奈川・平塚のスタジオ',tm:'14:00〜15:30',tg:['初心者歓迎','手話・筆談OK']},
+ {d:'2026-12-20',w:'日',k:'MEDIA',t:'ラジオ出演',p:'ラジオ・ネット同時配信',tm:'21:00〜',tg:['書き起こし公開予定']},
+ {d:'2026-12-24',w:'木',k:'LIVE',t:'クリスマスライブ「千灯ノ聖夜」',p:'東京都内のライブハウス',tm:'開場 18:00 / 開演 18:30',tg:['手話','字幕モニター']},
+ {d:'2027-01-17',w:'日',k:'RELEASE',t:'デビューシングル配信リリース',p:'各配信サービス',tm:'0:00〜',tg:['手話MV同時公開','歌詞字幕']},
+ {d:'2027-02-07',w:'日',k:'LIVE',t:'京都公演「未来大殿 ― 三十三ノ光」',p:'京都市内のライブハウス',tm:'開場 16:30 / 開演 17:00',tg:['手話','字幕モニター']}
+];
+const KL={ALL:'すべて',LIVE:'ライブ',EVENT:'イベント',RELEASE:'リリース',MEDIA:'メディア'};
+let kf='ALL';
+const drawE=()=>{
+  $('#chips').innerHTML=Object.keys(KL).map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===kf}">${KL[k]}</button>`).join('');
+  const L=E.filter(e=>kf==='ALL'||e.k===kf);
+  $('#events').innerHTML=L.length?L.map(e=>{const[y,mo,da]=e.d.split('-');return `<article class="ev"><time datetime="${e.d}" class="chrome">${mo}.${da}<small>${y} (${e.w})</small></time><div><span class="kind">${KL[e.k]}</span><h3>${e.t}</h3><p class="meta">${e.p} ・ ${e.tm}</p><div class="tags">${e.tg.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div></article>`}).join(''):'<p class="meta" style="padding:20px 0">該当する予定はまだありません。</p>';
+};
+$('#chips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;kf=b.dataset.k;drawE()});
+drawE();
+
+/* ---- blog (sample, STAFF) ---- */
+const P=[
+ {d:'2026.12.01',c:'お知らせ',t:'UD DANCERS JAPANは「SENJYU」へ',x:'架け橋型手話ダンスチームとして活動してきた6人が、新しい名前でスタートします。',b:'名前の由来は、三十三間堂に並ぶ千手観音。千の手であらゆる声を受けとめるように、6人の手話ダンスで、聴こえる人にも聴こえない人にも音楽を届けたいという思いを込めました。目標はメジャーデビュー。これからのSENJYUを、どうぞよろしくお願いします。'},
+ {d:'2026.11.10',c:'レポート',t:'UD LIVE 2025をふりかえって',x:'2025年9月6日、ひらしん平塚文化芸術ホールに956人が集まりました。',b:'「最大の手話融合のダンスレッスン」でギネス世界記録に挑戦したこの日、メンバーもUD DANCERS JAPANとしてステージに立ちました。年齢や障がいの有無に関係なく、会場全体が手話で踊った光景は、SENJYUが目指すライブの原点です。'},
+ {d:'2026.10.28',c:'レポート',t:'手話ダンス甲子園 関東大会で優勝したとき',x:'2024年、UPSTART「ミライへ」で関東大会優勝。',b:'歌詞の一つひとつを手話にし、それをダンスとして見せる。チームが積み重ねてきたスタイルが、ひとつの結果になった大会でした。'},
+ {d:'2026.10.10',c:'コラム',t:'Japan\'s Got Talentの準決勝',x:'2023年、1000を超える応募の中から準決勝へ。',b:'聴こえるメンバーと聴こえないメンバーが一緒に踊る手話ダンスを、大きなステージで多くの人に見てもらえた経験です。夢ダン特別賞もいただきました。'}
+];
+const CATS=['すべて',...new Set(P.map(p=>p.c))];
+let bf='すべて';
+const drawP=()=>{
+  $('#bchips').innerHTML=CATS.map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===bf}">${k}</button>`).join('');
+  const L=P.filter(p=>bf==='すべて'||p.c===bf);
+  $('#posts').innerHTML=L.map(p=>`<article class="post"><div class="by"><b>${p.c}</b><time>${p.d}</time><span>STAFF</span></div><h3>${p.t}</h3><p>${p.x}</p><details><summary>続きを読む</summary><p>${p.b}</p></details></article>`).join('');
+};
+$('#bchips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;bf=b.dataset.k;drawP()});
+drawP();
+
+/* ---- contact ---- */
+const F=['co','nm','em','ty','dt','bd','tx'],TO='booking@senjyu.example';
+try{const d=JSON.parse(localStorage.getItem('senjyu-draft')||'{}');F.forEach(k=>{if(d[k])$('#'+k).value=d[k]})}catch(e){}
+$('#f').addEventListener('input',()=>{try{localStorage.setItem('senjyu-draft',JSON.stringify(Object.fromEntries(F.map(k=>[k,$('#'+k).value]))))}catch(e){}});
+$('#f').addEventListener('reset',()=>{try{localStorage.removeItem('senjyu-draft')}catch(e){}$('#er').textContent=''});
+$('#f').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const v=Object.fromEntries(F.map(k=>[k,$('#'+k).value.trim()]));
+  const miss=[];if(!v.nm)miss.push('お名前');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.em))miss.push('メールアドレス');if(!v.tx)miss.push('ご依頼内容');
+  if(miss.length){$('#er').textContent=miss.join('・')+'を確認してください。';return}
+  $('#er').textContent='';
+  const subj=`【お仕事のご依頼】${v.ty}／${v.co||v.nm}`;
+  const body=`SENJYU ご担当者様\n\n会社名・団体名：${v.co||'―'}\nお名前：${v.nm}\nメール：${v.em}\nご依頼の種類：${v.ty}\n希望日・時期：${v.dt||'―'}\nご予算：${v.bd||'―'}\n\nご依頼内容：\n${v.tx}`;
+  $('#msg').textContent=`件名：${subj}\n\n${body}`;
+  $('#ml').href=`mailto:${TO}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  $('#f').style.display='none';$('#out').style.display='block';$('#out').scrollIntoView({block:'start'});
+});
+$('#bk').addEventListener('click',()=>{$('#out').style.display='none';$('#f').style.display='grid'});
+$('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#msg').textContent);$('#cp').textContent='コピーしました'}catch(e){$('#cp').textContent='コピーできませんでした'}setTimeout(()=>$('#cp').textContent='内容をコピー',2000)});
+}
+</script>
+</body>
+</html>
