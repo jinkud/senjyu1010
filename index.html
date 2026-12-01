@@ -235,6 +235,47 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   .ev{grid-template-columns:1fr}.ev time{font-size:24px}.ev time small{display:inline;margin-left:8px}
   .nav{flex-wrap:wrap;gap:0}.nav nav{margin-left:0;width:100%}
 }
+/* ===== ティファニーブルーの差し色（視認性アップ） ===== */
+:root{--tb:#81d8d0;--tb-ink:#0b7d77;--tb-soft:#eef9f8;--tb-deep:#072624}
+a{color:var(--tb-ink)}
+.alt,.band.alt{background:var(--tb-soft)}
+.btn{background:var(--tb);color:var(--tb-deep);border-color:var(--tb)}
+.btn:hover{background:#6fcfc6;border-color:#6fcfc6}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--tb-ink)}
+.btn.ghost:hover{background:var(--tb-soft)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,.tab:focus-visible,.coin:focus-visible,summary:focus-visible,a:focus-visible,.mem:focus-visible{outline:3px solid var(--tb-ink);outline-offset:2px}
+input:focus,select:focus,textarea:focus{border-color:var(--tb-ink)}
+h2 .lat{color:var(--tb-ink);-webkit-text-fill-color:var(--tb-ink)}
+h2::after{content:"";display:block;flex-basis:100%;width:100%;height:4px;background:linear-gradient(90deg,var(--tb) 0 48px,transparent 48px);margin-top:4px}
+.chip[aria-pressed=true],.tab[aria-selected=true]{background:var(--tb);color:var(--tb-deep);border-color:var(--tb)}
+.chip,.tab{border-color:#9fd9d3}
+.nav nav a[aria-current=true]{background:var(--tb-soft);box-shadow:inset 0 -3px 0 var(--tb)}
+.nav .work-btn{background:var(--tb);color:var(--tb-deep);border-color:var(--tb)}
+.tabbar a[aria-current=true],.tabbar a[aria-current=page]{color:var(--tb-deep);background:var(--tb-soft);box-shadow:inset 0 3px 0 var(--tb)}
+.tabbar{border-top:2px solid var(--tb)}
+.next{border-color:var(--tb);border-left:6px solid var(--tb)}
+.next span.k{color:var(--tb-ink)}
+.tag{border-color:var(--tb-ink);color:var(--tb-ink)}
+.ev{border-top-color:#cdebe7}
+.kind{color:var(--tb-ink)}
+.card::before,.perks li::before{background:var(--tb)}
+.mem .cap{border-top:3px solid var(--c)}
+.mem:hover{box-shadow:0 10px 24px rgba(11,125,119,.18);border-color:var(--tb)}
+.yr>summary::after{color:var(--tb-ink)}
+.yr>summary span{color:var(--tb-ink)}
+.post summary,.linkbtn{color:var(--tb-ink)}
+.post{border-left:4px solid var(--tb)}
+.vid .play,.vid .scr .play{background:var(--tb)}
+.vid .play::after{border-left-color:var(--tb-deep)}
+.sbox,.box,.item{border-color:#cdebe7}
+header{border-bottom:2px solid var(--tb)}
+footer{border-top:4px solid var(--tb)}
+.goal .chrome{background:none;-webkit-text-fill-color:var(--tb-ink);color:var(--tb-ink)}
+.ticket{border-color:var(--tb-ink)}
+.cats div{border-top-color:#cdebe7}
+.sign{background:var(--tb-soft);border-left:4px solid var(--tb)}
+.steps .prog i.on{background:var(--tb-ink)}
+.clap.pop::after{border-color:var(--tb)}
 </style>
 </head>
 <body>
@@ -260,7 +301,7 @@ footer img{height:72px;width:auto;margin-bottom:10px}
 <section class="title">
   <h1><span class="chrome lat">SENJYU</span><small>Sign Dance × Techno Pop</small></h1>
   <div>
-    <p>聴こえる4人と、ろう者2人。6人・12本の手で、手話ダンスとテクノポップを届けるガールズグループ。</p>
+    <p>聴者4人と、ろう者・難聴のメンバー2人。6人・12本の手で、手話ダンスとテクノポップを届けるガールズグループ。</p>
     <a class="next" id="next" href="#schedule" hidden></a>
     <div class="btns"><a class="btn" href="#members">メンバーを見る</a><a class="btn ghost" href="#schedule">スケジュール</a></div>
   </div>
@@ -268,7 +309,7 @@ footer img{height:72px;width:auto;margin-bottom:10px}
 
 <section class="band" id="members"><div class="wrap">
   <h2><span class="chrome">メンバー</span><span class="lat">MEMBERS</span></h2>
-  <p class="lead">聴者4人、ろう者2人の6人組。全員がJapan's Got Talent準決勝のステージを経験しています。</p>
+  <p class="lead">聴者4人、ろう者1人、難聴1人の6人組。全員がJapan's Got Talent準決勝のステージを経験しています。</p>
   <div class="members" id="mems"></div>
 </div></section>
 
@@ -312,7 +353,7 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   <p class="lead">京都・三十三間堂に並ぶ千手観音。その千の手は、あらゆる声を受けとめ、救いを届けるための手です。SENJYUは、この祈りを未来の大殿に移し、手話とダンスで「音を目で見るライブ」をつくるグループ。聴こえる人にも、聴こえない人にも、同じ熱さで届くステージを目指しています。</p>
   <div class="trio">
     <div class="card"><h3>手話で踊る</h3><p>ダンスに手話を足すのではなく、手話を軸に振付をつくるUDダンスがルーツ。歌詞の意味が、手の動きそのものになります。</p></div>
-    <div class="card"><h3>聴こえる・聴こえないの架け橋</h3><p>聴者4人とろう者2人が、同じステージを一緒につくる。違いを分けずに、そのままひとつの表現にします。</p></div>
+    <div class="card"><h3>聴こえる・聴こえないの架け橋</h3><p>聴者4人と、ろう者・難聴のメンバーが、同じステージを一緒につくる。違いを分けずに、そのままひとつの表現にします。</p></div>
     <div class="card"><h3>サイバーなテクノポップ</h3><p>EDM、テクノポップ、ボーカロイド文化の光と速さを、手話ダンスにのせて。未来のお寺で鳴る、新しいアイドルポップです。</p></div>
   </div>
   <p class="goal"><span class="star"></span> 目標は、聴覚障害のあるメンバーが所属するグループとしての<span class="chrome">メジャーデビュー</span>。</p>
@@ -371,7 +412,7 @@ footer img{height:72px;width:auto;margin-bottom:10px}
     <h2><span class="chrome">お仕事依頼</span><span class="lat">CONTACT</span></h2>
     <p class="lead">ライブ・イベント出演、取材、手話ダンスのワークショップ・講演、コラボレーションのご相談を承ります。</p>
     <ul>
-      <li>ろう者メンバーへの取材・出演時は、手話通訳の手配についてご相談ください。</li>
+      <li>ろう者・難聴のメンバーへの取材・出演時は、手話通訳の手配についてご相談ください。</li>
       <li>返信まで数営業日いただく場合があります。</li>
     </ul>
     <p>宛先：<b>booking@senjyu.example</b>（仮のアドレスです）</p>
@@ -423,7 +464,7 @@ const STAR='M0,-10 C1,-2 2,-1 10,0 C2,1 1,2 0,10 C-1,2 -2,1 -10,0 C-2,-1 -1,-2 0
 /* ---- hero: perspective hall of 34 silver pillars ---- */
 let s=`<defs>
 <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b717b"/><stop offset=".45" stop-color="#1c1e23"/><stop offset=".6" stop-color="#a3a9b2"/><stop offset="1" stop-color="#2b2e34"/></linearGradient><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ebef"/></linearGradient>
-<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9f1ff" stop-opacity=".35"/><stop offset=".6" stop-color="#bfe9ff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#81d8d0" stop-opacity=".55"/><stop offset=".6" stop-color="#bfe9ff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 <symbol id="kn" viewBox="-12 -26 24 44" overflow="visible">
 ${Array.from({length:11},(_,i)=>{const a=(-170+i*16)*Math.PI/180;return `<line x1="0" y1="-5" x2="${(Math.cos(a)*11).toFixed(1)}" y2="${(-5+Math.sin(a)*11).toFixed(1)}" stroke="url(#cr)" stroke-width="1"/>`}).join('')}
 <circle cy="-12" r="3" fill="url(#cr)"/><path d="M-4.5,-8 Q0,-10 4.5,-8 L7,13 L-7,13Z" fill="url(#cr)"/><rect x="-8.5" y="13" width="17" height="3" fill="#6b717b"/>
@@ -448,7 +489,7 @@ let h=`<g class="halo">`;
 for(let i=0;i<72;i++){const a=i*5*Math.PI/180,r1=150,r2=200+(i%3)*16;
   h+=`<line x1="${(VX+Math.cos(a)*r1).toFixed(1)}" y1="${(VY+Math.sin(a)*r1).toFixed(1)}" x2="${(VX+Math.cos(a)*r2).toFixed(1)}" y2="${(VY+Math.sin(a)*r2).toFixed(1)}" stroke="#3a3e46" stroke-width="1.2" opacity=".55"/>`;
   if(i%6===0)h+=`<path d="${STAR}" fill="#2b2e34" transform="translate(${(VX+Math.cos(a)*(r2+14)).toFixed(1)} ${(VY+Math.sin(a)*(r2+14)).toFixed(1)}) scale(.9)"/>`}
-s+=h+`</g><circle cx="${VX}" cy="${VY}" r="240" fill="none" stroke="#2b2e34" stroke-width="1" opacity=".35"/><circle cx="${VX}" cy="${VY}" r="146" fill="#fff" opacity=".75"/>`;
+s+=h+`</g><circle cx="${VX}" cy="${VY}" r="240" fill="none" stroke="#81d8d0" stroke-width="3" opacity=".9"/><circle cx="${VX}" cy="${VY}" r="146" fill="#fff" opacity=".75"/>`;
 s+=`<text x="${VX}" y="${VY+70}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="210" letter-spacing="-6" fill="#000" opacity=".06">1010</text>`;
 // scattered sparkles
 [[90,70,1.4],[1110,90,1.8],[200,430,1],[1020,450,1.2],[380,40,.8],[840,500,.9],[60,300,.7],[1150,280,.8]].forEach(([x,y,c])=>{s+=`<path d="${STAR}" fill="#2b2e34" opacity=".8" transform="translate(${x} ${y}) scale(${c})"/>`});
@@ -456,17 +497,17 @@ $('#hall').innerHTML=s;
 
 /* ---- members (UD ENTERTAINMENT 所属アーティスト一覧より) ---- */
 const M=[
- {id:'RiNA',f:'rina',c:'#f2f4f8',col:'白',deaf:0,b:'4月7日',from:'神奈川県',h:'152cm',hb:'ダーツ',ig:'rina47ud'},
- {id:'HINATA',f:'hinata',c:'#5b7cff',col:'青',deaf:0,b:'1月7日',from:'神奈川県',h:'156cm',hb:'編み物',ig:'hina_taud17'},
- {id:'謳歌',ruby:'ouka',f:'ouka',c:'#a66bff',col:'紫',deaf:1,b:'12月15日',from:'福岡県',h:'160cm',hb:'ゲーム',ig:'ouka_s_'},
- {id:'Cocoa',f:'cocoa',c:'#2fbf71',col:'緑',deaf:1,b:'8月6日',from:'神奈川県',h:'161cm',hb:'ゲーム、ダンス、グッズ集め',ig:'co2a_ud'},
- {id:'MEIKO',f:'meiko',c:'#ffd23f',col:'黄色',deaf:0,b:'6月13日',from:'神奈川県',h:'155cm',hb:'推し活',ig:'ruumei_ud'},
- {id:'Ruura',f:'ruura',c:'#7fd0ff',col:'水色',deaf:0,b:'9月27日',from:'神奈川県',h:'152cm',hb:'お風呂で歌うこと',ig:'ruumei_ud'}
+ {id:'RiNA',f:'rina',c:'#f2f4f8',col:'白',hear:'聴者',b:'4月7日',from:'神奈川県',h:'152cm',hb:'ダーツ',ig:'rina47ud'},
+ {id:'HINATA',f:'hinata',c:'#5b7cff',col:'青',hear:'聴者',b:'1月7日',from:'神奈川県',h:'156cm',hb:'編み物',ig:'hina_taud17'},
+ {id:'謳歌',ruby:'ouka',f:'ouka',c:'#a66bff',col:'紫',hear:'ろう者',b:'12月15日',from:'福岡県',h:'160cm',hb:'ゲーム',ig:'ouka_s_'},
+ {id:'Cocoa',f:'cocoa',c:'#2fbf71',col:'緑',hear:'難聴',b:'8月6日',from:'神奈川県',h:'161cm',hb:'ゲーム、ダンス、グッズ集め',ig:'co2a_ud'},
+ {id:'MEIKO',f:'meiko',c:'#ffd23f',col:'黄色',hear:'聴者',b:'6月13日',from:'神奈川県',h:'155cm',hb:'推し活',ig:'ruumei_ud'},
+ {id:'Ruura',f:'ruura',c:'#7fd0ff',col:'水色',hear:'聴者',b:'9月27日',from:'神奈川県',h:'152cm',hb:'お風呂で歌うこと',ig:'ruumei_ud'}
 ];
-$('#mems').innerHTML=M.map((m,i)=>`<button class="mem" type="button" data-i="${i}" style="--c:${m.c}" aria-label="${m.id}のプロフィールを開く"><figure><img src="img/${m.f}.jpg" alt="" loading="lazy" width="640" height="960"><span class="badge">${m.deaf?'Deaf ろう者':'聴者'}</span></figure><div class="cap"><b>${m.id}</b><span><span class="dot"></span>${m.col}</span></div></button>`).join('');
+$('#mems').innerHTML=M.map((m,i)=>`<button class="mem" type="button" data-i="${i}" style="--c:${m.c}" aria-label="${m.id}のプロフィールを開く"><figure><img src="img/${m.f}.jpg" alt="" loading="lazy" width="640" height="960"><span class="badge">${m.hear}</span></figure><div class="cap"><b>${m.id}</b><span><span class="dot"></span>${m.col}</span></div></button>`).join('');
 const dlg=$('#memDlg');
 $('#mems').addEventListener('click',e=>{const b=e.target.closest('.mem');if(!b)return;const m=M[+b.dataset.i];
- $('#dlgBody').innerHTML=`<div class="dl" style="--c:${m.c}"><img src="img/${m.f}.jpg" alt="${m.id}の全身写真。${m.col}の衣装"><div><span class="tag">${m.deaf?'Deaf ろう者':'聴者'}</span><h3 id="dlgName" style="margin-top:10px"><span class="chrome">${m.id}</span></h3>${m.ruby?`<p class="meta" style="margin:0">${m.ruby}</p>`:''}
+ $('#dlgBody').innerHTML=`<div class="dl" style="--c:${m.c}"><img src="img/${m.f}.jpg" alt="${m.id}の全身写真。${m.col}の衣装"><div><span class="tag">${m.hear}</span><h3 id="dlgName" style="margin-top:10px"><span class="chrome">${m.id}</span></h3>${m.ruby?`<p class="meta" style="margin:0">${m.ruby}</p>`:''}
  <dl><dt>カラー</dt><dd><span class="dot"></span>${m.col}</dd><dt>誕生日</dt><dd>${m.b}</dd><dt>出身</dt><dd>${m.from}</dd><dt>身長</dt><dd>${m.h}</dd><dt>趣味</dt><dd>${m.hb}</dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/${m.ig}/">@${m.ig}</a></dd></dl></div></div>`;
  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});

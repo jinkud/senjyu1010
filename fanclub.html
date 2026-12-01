@@ -92,6 +92,47 @@ textarea{min-height:140px;resize:vertical}
   .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 }
+/* ===== ティファニーブルーの差し色（視認性アップ） ===== */
+:root{--tb:#81d8d0;--tb-ink:#0b7d77;--tb-soft:#eef9f8;--tb-deep:#072624}
+a{color:var(--tb-ink)}
+.alt,.band.alt{background:var(--tb-soft)}
+.btn{background:var(--tb);color:var(--tb-deep);border-color:var(--tb)}
+.btn:hover{background:#6fcfc6;border-color:#6fcfc6}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--tb-ink)}
+.btn.ghost:hover{background:var(--tb-soft)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,.tab:focus-visible,.coin:focus-visible,summary:focus-visible,a:focus-visible,.mem:focus-visible{outline:3px solid var(--tb-ink);outline-offset:2px}
+input:focus,select:focus,textarea:focus{border-color:var(--tb-ink)}
+h2 .lat{color:var(--tb-ink);-webkit-text-fill-color:var(--tb-ink)}
+h2::after{content:"";display:block;flex-basis:100%;width:100%;height:4px;background:linear-gradient(90deg,var(--tb) 0 48px,transparent 48px);margin-top:4px}
+.chip[aria-pressed=true],.tab[aria-selected=true]{background:var(--tb);color:var(--tb-deep);border-color:var(--tb)}
+.chip,.tab{border-color:#9fd9d3}
+.nav nav a[aria-current=true]{background:var(--tb-soft);box-shadow:inset 0 -3px 0 var(--tb)}
+.nav .work-btn{background:var(--tb);color:var(--tb-deep);border-color:var(--tb)}
+.tabbar a[aria-current=true],.tabbar a[aria-current=page]{color:var(--tb-deep);background:var(--tb-soft);box-shadow:inset 0 3px 0 var(--tb)}
+.tabbar{border-top:2px solid var(--tb)}
+.next{border-color:var(--tb);border-left:6px solid var(--tb)}
+.next span.k{color:var(--tb-ink)}
+.tag{border-color:var(--tb-ink);color:var(--tb-ink)}
+.ev{border-top-color:#cdebe7}
+.kind{color:var(--tb-ink)}
+.card::before,.perks li::before{background:var(--tb)}
+.mem .cap{border-top:3px solid var(--c)}
+.mem:hover{box-shadow:0 10px 24px rgba(11,125,119,.18);border-color:var(--tb)}
+.yr>summary::after{color:var(--tb-ink)}
+.yr>summary span{color:var(--tb-ink)}
+.post summary,.linkbtn{color:var(--tb-ink)}
+.post{border-left:4px solid var(--tb)}
+.vid .play,.vid .scr .play{background:var(--tb)}
+.vid .play::after{border-left-color:var(--tb-deep)}
+.sbox,.box,.item{border-color:#cdebe7}
+header{border-bottom:2px solid var(--tb)}
+footer{border-top:4px solid var(--tb)}
+.goal .chrome{background:none;-webkit-text-fill-color:var(--tb-ink);color:var(--tb-ink)}
+.ticket{border-color:var(--tb-ink)}
+.cats div{border-top-color:#cdebe7}
+.sign{background:var(--tb-soft);border-left:4px solid var(--tb)}
+.steps .prog i.on{background:var(--tb-ink)}
+.clap.pop::after{border-color:var(--tb)}
 </style>
 </head>
 <body>
