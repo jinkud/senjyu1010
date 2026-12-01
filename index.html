@@ -141,6 +141,70 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop
 .perk li{padding-left:24px;position:relative}
 .perk li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;background:var(--chrome);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
 @media(max-width:800px){.fc{grid-template-columns:1fr}}
+
+/* ===== 人間工学レイアウト ===== */
+body{line-height:1.8}
+.lead{max-width:40em}
+.nav .work-btn{flex:none;margin-left:8px;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid #111217;background:var(--btn);color:#fff;font-weight:700;font-size:14px;text-decoration:none;display:flex;align-items:center;white-space:nowrap}
+.nav nav a[aria-current=true]{background:var(--deep);box-shadow:inset 0 -2px 0 #111217}
+.tabbar{display:none}
+.next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.next .d{font:800 26px/1 Unbounded,sans-serif;white-space:nowrap}
+.next .d small{display:block;font:700 12px "M PLUS 1p",sans-serif;color:var(--muted);margin-top:4px}
+.next b{display:block;font-size:16px;line-height:1.4}
+.next span.k{font-size:13px;color:var(--muted);font-weight:700}
+.next i{font-style:normal;font-size:22px;color:var(--muted)}
+/* members: compact grid + detail dialog */
+.members{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}
+.mem{cursor:pointer;border:1px solid var(--line);background:#fff;padding:0;text-align:left;font:inherit;color:inherit;width:100%;border-radius:10px;transition:transform .15s,box-shadow .15s}
+.mem:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.mem:focus-visible{outline:3px solid #1f56c7;outline-offset:2px}
+.mem figure img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 8%}
+.mem .cap{padding:10px 12px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mem .cap b{font:600 17px/1.2 Unbounded,sans-serif}
+.mem .cap span{font-size:12px;color:var(--muted);white-space:nowrap}
+.mem .badge{font-size:12px;padding:3px 10px;top:8px;left:8px}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);max-height:90vh;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,10,14,.55)}
+dialog .dl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+dialog .dl img{width:100%;height:100%;max-height:70vh;object-fit:cover;object-position:50% 0;background:#e9ebef;display:block}
+dialog .dl>div{padding:20px}
+dialog h3{font:600 28px/1.2 Unbounded,sans-serif;margin-bottom:6px}
+dialog dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px 10px;margin:12px 0 0;font-size:15px}
+dialog dt{color:var(--muted)}dialog dd{margin:0}
+dialog form{padding:0 20px 20px;display:flex;justify-content:flex-end}
+/* schedule / blog: show a few, rest on demand */
+.more{margin-top:12px}
+/* movies: horizontal swipe on phones */
+.swipe-hint{display:none;font-size:13px;color:var(--muted);margin:-12px 0 12px}
+/* history accordion */
+.hist{display:block}
+.yr{border-top:1px solid var(--line)}
+.yr>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:14px 0;min-height:48px}
+.yr>summary::-webkit-details-marker{display:none}
+.yr>summary b{font:800 clamp(26px,4vw,34px)/1 Unbounded,sans-serif}
+.yr>summary span{color:var(--muted);font-size:14px}
+.yr>summary::after{content:"＋";margin-left:auto;font-weight:800;color:var(--muted)}
+.yr[open]>summary::after{content:"−"}
+.yr .tl{margin:0 0 18px 6px}
+@media(max-width:760px){
+  .nav nav{display:none}
+  .nav{justify-content:space-between}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;border-radius:10px}
+  .tabbar a[aria-current=true]{color:var(--ink);background:var(--deep)}
+  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .hall{height:clamp(240px,62vw,320px)}
+  .band{padding:40px 16px}
+  .vgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+  .vgrid .vid{flex:0 0 84%;scroll-snap-align:center}
+  .swipe-hint{display:block}
+  dialog .dl{grid-template-columns:1fr}
+  dialog .dl img{max-height:40vh;aspect-ratio:3/4}
+  .title{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){.mem{transition:none}}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px}
 .cside ul{padding-left:1.2em;color:var(--muted)}
 form{display:grid;gap:16px}
@@ -154,9 +218,9 @@ textarea{min-height:150px;resize:vertical}
 #out pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f7;padding:14px;border-radius:6px;font:14px/1.6 "M PLUS 1p",sans-serif;max-height:320px;overflow:auto}
 footer{padding:40px max(5vw,16px);border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
 footer img{height:72px;width:auto;margin-bottom:10px}
-@media(max-width:900px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}.cgrid,.prof{grid-template-columns:1fr}}
+@media(max-width:900px){.cgrid,.prof{grid-template-columns:1fr}}
 @media(max-width:600px){
-  .title,.trio,.posts,.row2,.members{grid-template-columns:1fr}.title{text-align:center}.title .btns{justify-content:center}
+  .title,.trio,.posts,.row2{grid-template-columns:1fr}.title{text-align:center}.title .btns{justify-content:center}
   .ev{grid-template-columns:1fr}.ev time{font-size:24px}.ev time small{display:inline;margin-left:8px}
   .nav{flex-wrap:wrap;gap:0}.nav nav{margin-left:0;width:100%}
 }
@@ -166,9 +230,18 @@ footer img{height:72px;width:auto;margin-bottom:10px}
 <header><div class="nav">
   <a class="logo" href="#top"><img src="img/logo-s-d.png" alt="SENJYU" width="56" height="49"></a>
   <nav aria-label="メインメニュー">
-    <a href="#about">SENJYUとは</a><a href="#profile">プロフィール</a><a href="#movie">ムービー</a><a href="#schedule">スケジュール</a><a href="#members">メンバー</a><a href="#blog">ブログ</a><a href="omikuji.html">神社</a><a href="#fanclub">FANCLUB</a><a href="#work">お仕事依頼</a>
+    <a href="#members">メンバー</a><a href="#schedule">スケジュール</a><a href="#movie">ムービー</a><a href="#about">SENJYUとは</a><a href="#profile">プロフィール</a><a href="omikuji.html">神社</a><a href="#fanclub">FANCLUB</a><a href="#blog">ブログ</a>
   </nav>
+  <a class="work-btn" href="#work">お仕事依頼</a>
 </div></header>
+<nav class="tabbar" aria-label="よく使うページ">
+  <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg>ホーム</a>
+  <a href="#members"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.4 5.5 5.8"/></svg>メンバー</a>
+  <a href="#schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>ライブ</a>
+  <a href="#movie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>動画</a>
+  <a href="omikuji.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5q10-2 20 0M4 9h16M7 5v16M17 5v16"/></svg>神社</a>
+</nav>
+<dialog id="memDlg" aria-labelledby="dlgName"><div id="dlgBody"></div><form method="dialog"><button class="btn ghost" type="submit">閉じる</button></form></dialog>
 
 <main id="top">
 <div class="hall" role="img" aria-label="銀色の柱が奥へ続く未来の三十三間堂。両側に観音像が並び、中央で千の手の光輪が回り、その中心にSENJYUのロゴ。"><svg id="hall" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice"></svg><img class="mark" src="img/logo-d.png" alt=""></div>
@@ -177,11 +250,34 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   <h1><span class="chrome lat">SENJYU</span><small>Sign Dance × Techno Pop</small></h1>
   <div>
     <p>聴こえる4人と、ろう者2人。6人・12本の手で、手話ダンスとテクノポップを届けるガールズグループ。</p>
-    <div class="btns"><a class="btn" href="#members">メンバーを見る</a><a class="btn ghost" href="#work">お仕事のご依頼</a></div>
+    <a class="next" id="next" href="#schedule" hidden></a>
+    <div class="btns"><a class="btn" href="#members">メンバーを見る</a><a class="btn ghost" href="#schedule">スケジュール</a></div>
   </div>
 </section>
 
-<section class="band" id="about"><div class="wrap">
+<section class="band" id="members"><div class="wrap">
+  <h2><span class="chrome">メンバー</span><span class="lat">MEMBERS</span></h2>
+  <p class="lead">聴者4人、ろう者2人の6人組。全員がJapan's Got Talent準決勝のステージを経験しています。</p>
+  <div class="members" id="mems"></div>
+</div></section>
+
+<section class="band alt" id="schedule"><div class="wrap">
+  <h2><span class="chrome">スケジュール</span><span class="lat">SCHEDULE</span></h2>
+  <p class="lead">公演では手話と字幕でMCを届けます。</p>
+  <div class="chips" id="chips" role="group" aria-label="種類で絞り込む"></div>
+  <div id="events"></div>
+  <p class="note">掲載中の日程・会場はサンプルです。</p>
+</div></section>
+
+<section class="band" id="movie"><div class="wrap">
+  <h2><span class="chrome">ムービー</span><span class="lat">MOVIE</span></h2>
+  <p class="lead">YouTubeチャンネル「北村仁のユーディフルな日常」から、UD DANCERS JAPAN時代のパフォーマンスを。</p>
+  <p class="swipe-hint">横にスワイプして次の動画へ →</p>
+  <div class="vgrid" id="vids"></div>
+  <p class="note"><a href="https://www.youtube.com/@JIN_UDDANCE">チャンネルをもっと見る</a></p>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap">
   <h2><span class="chrome">SENJYUとは</span><span class="lat">ABOUT</span></h2>
   <p class="lead">京都・三十三間堂に並ぶ千手観音。その千の手は、あらゆる声を受けとめ、救いを届けるための手です。SENJYUは、この祈りを未来の大殿に移し、手話とダンスで「音を目で見るライブ」をつくるグループ。聴こえる人にも、聴こえない人にも、同じ熱さで届くステージを目指しています。</p>
   <div class="trio">
@@ -192,7 +288,7 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   <p class="goal"><span class="star"></span> 目標は、聴覚障害のあるメンバーが所属するグループとしての<span class="chrome">メジャーデビュー</span>。</p>
 </div></section>
 
-<section class="band alt" id="profile"><div class="wrap">
+<section class="band" id="profile"><div class="wrap">
   <h2><span class="chrome">プロフィール</span><span class="lat">PROFILE</span></h2>
   <p class="lead">SENJYUは、株式会社ユーディフル（UD ENTERTAINMENT）所属の手話ダンスチーム「UD DANCERS JAPAN」のメンバーが、新しい名前で再出発したグループです。UD DANCERS JAPANは、聴こえる・聴こえない関係なく共にパフォーマンスを創り上げる「日本初の架け橋型手話ダンスチーム」として、ディレクター北村仁とともに全国のイベント、ライブ、メディアで手話ダンスを発信してきました。</p>
   <div class="prof">
@@ -211,34 +307,6 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   <h3 style="margin:44px 0 18px;font-size:clamp(24px,3vw,30px)"><span class="chrome">出演の経歴</span></h3>
   <p class="meta" style="margin:-8px 0 24px">北村仁＆UD DANCERS JAPANとしての主な出演です。</p>
   <div class="hist" id="hist"></div>
-</div></section>
-
-<section class="band" id="movie"><div class="wrap">
-  <h2><span class="chrome">ムービー</span><span class="lat">MOVIE</span></h2>
-  <p class="lead">YouTubeチャンネル「北村仁のユーディフルな日常」から、UD DANCERS JAPAN時代のパフォーマンスを。</p>
-  <div class="vgrid" id="vids"></div>
-  <p class="note"><a href="https://www.youtube.com/@JIN_UDDANCE">チャンネルをもっと見る</a></p>
-</div></section>
-
-<section class="band alt" id="schedule"><div class="wrap">
-  <h2><span class="chrome">スケジュール</span><span class="lat">SCHEDULE</span></h2>
-  <p class="lead">公演では手話と字幕でMCを届けます。</p>
-  <div class="chips" id="chips" role="group" aria-label="種類で絞り込む"></div>
-  <div id="events"></div>
-  <p class="note">掲載中の日程・会場はサンプルです。</p>
-</div></section>
-
-<section class="band alt" id="members"><div class="wrap">
-  <h2><span class="chrome">メンバー</span><span class="lat">MEMBERS</span></h2>
-  <p class="lead">聴者4人、ろう者2人の6人組。全員がJapan's Got Talent準決勝のステージを経験しています。</p>
-  <div class="members" id="mems"></div>
-</div></section>
-
-<section class="band" id="blog"><div class="wrap">
-  <h2><span class="chrome">ブログ</span><span class="lat">BLOG</span></h2>
-  <div class="chips" id="bchips" role="group" aria-label="カテゴリで絞り込む"></div>
-  <div class="posts" id="posts"></div>
-  <p class="note">記事はサンプルです。</p>
 </div></section>
 
 <section class="band alt" id="jinja"><div class="wrap fc">
@@ -260,7 +328,15 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   <div class="fcard" aria-hidden="true"><b>SENJYU OFFICIAL FAN CLUB</b><img src="img/logo-s-d.png" alt=""><i>No. 000001</i></div>
 </div></section>
 
-<section class="band alt" id="work"><div class="wrap cgrid">
+<section class="band alt" id="blog"><div class="wrap">
+  <h2><span class="chrome">ブログ</span><span class="lat">BLOG</span></h2>
+  <div class="chips" id="bchips" role="group" aria-label="カテゴリで絞り込む"></div>
+  <div class="posts" id="posts"></div>
+  <div id="morePwrap"></div>
+  <p class="note">記事はサンプルです。</p>
+</div></section>
+
+<section class="band" id="work"><div class="wrap cgrid">
   <div class="cside">
     <h2><span class="chrome">お仕事依頼</span><span class="lat">CONTACT</span></h2>
     <p class="lead">ライブ・イベント出演、取材、手話ダンスのワークショップ・講演、コラボレーションのご相談を承ります。</p>
@@ -296,6 +372,16 @@ footer img{height:72px;width:auto;margin-bottom:10px}
     </div>
   </div>
 </div></section>
+
+
+
+
+
+
+
+
+
+
 </main>
 <footer><img src="img/logo-s-d.png" alt="SENJYU"><br>© 2026 SENJYU<br>運営：株式会社ユーディフル（UD ENTERTAINMENT）</footer>
 
@@ -347,10 +433,13 @@ const M=[
  {id:'MEIKO',f:'meiko',c:'#ffd23f',col:'黄色',deaf:0,b:'6月13日',from:'神奈川県',h:'155cm',hb:'推し活',ig:'ruumei_ud'},
  {id:'Ruura',f:'ruura',c:'#7fd0ff',col:'水色',deaf:0,b:'9月27日',from:'神奈川県',h:'152cm',hb:'お風呂で歌うこと',ig:'ruumei_ud'}
 ];
-$('#mems').innerHTML=M.map(m=>`<article class="mem" style="--c:${m.c}"><figure><img src="img/${m.f}.jpg" alt="${m.id}の全身写真。${m.col}の衣装" loading="lazy" width="640" height="960"><span class="badge">${m.deaf?'Deaf ろう者':'聴者'}</span></figure><div>
-<h3><span class="chrome">${m.id}</span>${m.ruby?`<small>${m.ruby}</small>`:''}</h3>
-<dl><dt>カラー</dt><dd><span class="dot"></span>${m.col}</dd><dt>誕生日</dt><dd>${m.b}</dd><dt>出身</dt><dd>${m.from}</dd><dt>身長</dt><dd>${m.h}</dd><dt>趣味</dt><dd>${m.hb}</dd>
-<dt>Instagram</dt><dd><a href="https://www.instagram.com/${m.ig}/">@${m.ig}</a></dd></dl></div></article>`).join('');
+$('#mems').innerHTML=M.map((m,i)=>`<button class="mem" type="button" data-i="${i}" style="--c:${m.c}" aria-label="${m.id}のプロフィールを開く"><figure><img src="img/${m.f}.jpg" alt="" loading="lazy" width="640" height="960"><span class="badge">${m.deaf?'Deaf ろう者':'聴者'}</span></figure><div class="cap"><b>${m.id}</b><span><span class="dot"></span>${m.col}</span></div></button>`).join('');
+const dlg=$('#memDlg');
+$('#mems').addEventListener('click',e=>{const b=e.target.closest('.mem');if(!b)return;const m=M[+b.dataset.i];
+ $('#dlgBody').innerHTML=`<div class="dl" style="--c:${m.c}"><img src="img/${m.f}.jpg" alt="${m.id}の全身写真。${m.col}の衣装"><div><span class="tag">${m.deaf?'Deaf ろう者':'聴者'}</span><h3 id="dlgName" style="margin-top:10px"><span class="chrome">${m.id}</span></h3>${m.ruby?`<p class="meta" style="margin:0">${m.ruby}</p>`:''}
+ <dl><dt>カラー</dt><dd><span class="dot"></span>${m.col}</dd><dt>誕生日</dt><dd>${m.b}</dd><dt>出身</dt><dd>${m.from}</dd><dt>身長</dt><dd>${m.h}</dd><dt>趣味</dt><dd>${m.hb}</dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/${m.ig}/">@${m.ig}</a></dd></dl></div></div>`;
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 /* ---- history (北村仁＆UD DANCERS JAPAN 出演歴、公開情報より) ---- */
 const H=[
@@ -370,8 +459,8 @@ const H=[
  ['ほか','','D\'LIVE vol.21 KoyamaDrivingSchool チャリティーコンサート','CLUB CITTA\'',''],
  ['ほか','','第28回 人権メッセージ展','出演','']
 ];
-const yrs=[...new Set(H.map(x=>x[0]))];
-$('#hist').innerHTML=yrs.map(y=>`<div class="yr"><b class="chrome">${y==='ほか'?'OTHER':y}</b><ol class="tl">${H.filter(x=>x[0]===y).map(([,d,t,n,u])=>`<li>${d?`<time>${y}.${d}</time>`:''}<strong>${u?`<a href="${u}">${t}</a>`:t}</strong><span>${n}</span></li>`).join('')}</ol></div>`).join('');
+const yrs=[...new Set(H.map(x=>x[0]))].filter(y=>y!=='ほか').sort().reverse().concat('ほか');
+$('#hist').innerHTML=yrs.map((y,i)=>{const L=H.filter(x=>x[0]===y);return `<details class="yr"${i===0?' open':''}><summary><b class="chrome">${y==='ほか'?'OTHER':y}</b><span>${L.length}件</span></summary><ol class="tl">${L.map(([,d,t,n,u])=>`<li>${d?`<time>${y}.${d}</time>`:''}<strong>${u?`<a href="${u}">${t}</a>`:t}</strong><span>${n}</span></li>`).join('')}</ol></details>`}).join('');
 
 /* ---- movies: 並び順はVの配列順。再生数が分かったら並べ替える ---- */
 const V=[
@@ -401,12 +490,16 @@ const E=[
  {d:'2027-02-07',w:'日',k:'LIVE',t:'京都公演「未来大殿 ― 三十三ノ光」',p:'京都市内のライブハウス',tm:'開場 16:30 / 開演 17:00',tg:['手話','字幕モニター']}
 ];
 const KL={ALL:'すべて',LIVE:'ライブ',EVENT:'イベント',RELEASE:'リリース',MEDIA:'メディア'};
-let kf='ALL';
+let kf='ALL',allE=false;
+const todayS=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const nx=E.find(e=>e.k==='LIVE'&&e.d>=todayS);
+if(nx){const[y,mo,da]=nx.d.split('-');const a=$('#next');a.innerHTML=`<span class="d">${mo}.${da}<small>${y} (${nx.w})</small></span><span><span class="k">次のライブ</span><b>${nx.t}</b></span><i aria-hidden="true">›</i>`;a.hidden=false}
 const drawE=()=>{
   $('#chips').innerHTML=Object.keys(KL).map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===kf}">${KL[k]}</button>`).join('');
-  const L=E.filter(e=>kf==='ALL'||e.k===kf);
-  $('#events').innerHTML=L.length?L.map(e=>{const[y,mo,da]=e.d.split('-');return `<article class="ev"><time datetime="${e.d}" class="chrome">${mo}.${da}<small>${y} (${e.w})</small></time><div><span class="kind">${KL[e.k]}</span><h3>${e.t}</h3><p class="meta">${e.p} ・ ${e.tm}</p><div class="tags">${e.tg.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div></article>`}).join(''):'<p class="meta" style="padding:20px 0">該当する予定はまだありません。</p>';
+  const LL=E.filter(e=>(kf==='ALL'||e.k===kf)&&e.d>=todayS),L=allE?LL:LL.slice(0,3);
+  $('#events').innerHTML=(L.length?L.map(e=>{const[y,mo,da]=e.d.split('-');return `<article class="ev"><time datetime="${e.d}" class="chrome">${mo}.${da}<small>${y} (${e.w})</small></time><div><span class="kind">${KL[e.k]}</span><h3>${e.t}</h3><p class="meta">${e.p} ・ ${e.tm}</p><div class="tags">${e.tg.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div></article>`}).join(''):'<p class="meta" style="padding:20px 0">該当する予定はまだありません。</p>')+(LL.length>3?`<button class="btn ghost more" type="button" id="moreE">${allE?'閉じる':`すべての予定を見る（${LL.length}件）`}</button>`:'');
 };
+$('#events').addEventListener('click',e=>{if(e.target.id==='moreE'){allE=!allE;drawE()}});
 $('#chips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;kf=b.dataset.k;drawE()});
 drawE();
 
@@ -418,14 +511,22 @@ const P=[
  {d:'2026.10.10',c:'コラム',t:'Japan\'s Got Talentの準決勝',x:'2023年、1000を超える応募の中から準決勝へ。',b:'聴こえるメンバーと聴こえないメンバーが一緒に踊る手話ダンスを、大きなステージで多くの人に見てもらえた経験です。夢ダン特別賞もいただきました。'}
 ];
 const CATS=['すべて',...new Set(P.map(p=>p.c))];
-let bf='すべて';
+let bf='すべて',allP=false;
 const drawP=()=>{
   $('#bchips').innerHTML=CATS.map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===bf}">${k}</button>`).join('');
-  const L=P.filter(p=>bf==='すべて'||p.c===bf);
+  const LL=P.filter(p=>bf==='すべて'||p.c===bf),L=allP?LL:LL.slice(0,2);
   $('#posts').innerHTML=L.map(p=>`<article class="post"><div class="by"><b>${p.c}</b><time>${p.d}</time><span>STAFF</span></div><h3>${p.t}</h3><p>${p.x}</p><details><summary>続きを読む</summary><p>${p.b}</p></details></article>`).join('');
+  $('#morePwrap').innerHTML=LL.length>2?`<button class="btn ghost more" type="button" id="moreP">${allP?'閉じる':`記事をもっと見る（${LL.length}件）`}</button>`:'';
 };
+document.addEventListener('click',e=>{if(e.target.id==='moreP'){allP=!allP;drawP()}});
 $('#bchips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;bf=b.dataset.k;drawP()});
 drawP();
+
+/* ---- 現在地のハイライト ---- */
+{const links=[...document.querySelectorAll('.nav nav a[href^="#"], .tabbar a[href^="#"]')];
+ const secs=['top','members','schedule','movie','about','profile','fanclub','blog','work'].map(id=>document.getElementById(id)).filter(Boolean);
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'true':'false'))}})},{rootMargin:'-45% 0px -50% 0px'});
+ secs.forEach(s=>io.observe(s));}
 
 /* ---- contact ---- */
 const F=['co','nm','em','ty','dt','bd','tx'],TO='booking@senjyu.example';
