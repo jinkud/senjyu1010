@@ -167,7 +167,7 @@ body{line-height:1.8}
 dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);max-height:90vh;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(10,10,14,.55)}
 dialog .dl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
-dialog .dl img{width:100%;height:100%;max-height:70vh;object-fit:cover;object-position:50% 0;background:#e9ebef;display:block}
+
 dialog .dl>div{padding:20px}
 dialog h3{font:600 28px/1.2 Unbounded,sans-serif;margin-bottom:6px}
 dialog dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px 10px;margin:12px 0 0;font-size:15px}
@@ -201,7 +201,7 @@ dialog form{padding:0 20px 20px;display:flex;justify-content:flex-end}
   .vgrid .vid{flex:0 0 84%;scroll-snap-align:center}
   .swipe-hint{display:block}
   dialog .dl{grid-template-columns:1fr}
-  dialog .dl img{max-height:40vh;aspect-ratio:3/4}
+  
   .title{gap:18px}
 }
 @media(prefers-reduced-motion:reduce){.mem{transition:none}}
@@ -216,6 +216,18 @@ dialog form{padding:0 20px 20px;display:flex;justify-content:flex-end}
 .igcard{padding:18px 16px}.igcard p{margin:0 0 14px;color:var(--muted)}
 .igposts{display:grid;gap:12px;margin-top:14px}
 @media(max-width:760px){.sns{grid-template-columns:1fr}}
+.gal{position:relative;background:#e9ebef;min-width:0}
+dialog .dl>.gal{padding:0}
+.gal .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.gal .track::-webkit-scrollbar{display:none}
+.gal .track img{flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:center;aspect-ratio:2/3;height:auto;max-height:70vh;object-fit:cover;object-position:50% 0}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#111217;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.gnav.prev{left:8px}.gnav.nextp{right:8px}
+.gnav:focus-visible{outline:3px solid var(--tb-ink,#0b7d77)}
+.gdots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+.gdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.gdots i.on{background:var(--tb,#81d8d0);width:20px;border-radius:4px}
+@media(max-width:760px){.gal .track img{max-height:48vh}}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px}
 .cside ul{padding-left:1.2em;color:var(--muted)}
 form{display:grid;gap:16px}
@@ -309,7 +321,7 @@ footer{border-top:4px solid var(--tb)}
 
 <section class="band" id="members"><div class="wrap">
   <h2><span class="chrome">メンバー</span><span class="lat">MEMBERS</span></h2>
-  <p class="lead">聴者4人、ろう者1人、難聴1人の6人組。全員がJapan's Got Talent準決勝のステージを経験しています。</p>
+  <p class="lead">聴者4人、ろう者1人、難聴1人の6人組。全員がJapan's Got Talent準決勝のステージを経験しています。写真をタップすると、プロフィールとほかの写真が見られます。</p>
   <div class="members" id="mems"></div>
 </div></section>
 
@@ -497,19 +509,26 @@ $('#hall').innerHTML=s;
 
 /* ---- members (UD ENTERTAINMENT 所属アーティスト一覧より) ---- */
 const M=[
- {id:'RiNA',f:'rina',c:'#f2f4f8',col:'白',hear:'聴者',b:'4月7日',from:'神奈川県',h:'152cm',hb:'ダーツ',ig:'rina47ud'},
- {id:'HINATA',f:'hinata',c:'#5b7cff',col:'青',hear:'聴者',b:'1月7日',from:'神奈川県',h:'156cm',hb:'編み物',ig:'hina_taud17'},
- {id:'謳歌',ruby:'ouka',f:'ouka',c:'#a66bff',col:'紫',hear:'ろう者',b:'12月15日',from:'福岡県',h:'160cm',hb:'ゲーム',ig:'ouka_s_'},
- {id:'Cocoa',f:'cocoa',c:'#2fbf71',col:'緑',hear:'難聴',b:'8月6日',from:'神奈川県',h:'161cm',hb:'ゲーム、ダンス、グッズ集め',ig:'co2a_ud'},
- {id:'MEIKO',f:'meiko',c:'#ffd23f',col:'黄色',hear:'聴者',b:'6月13日',from:'神奈川県',h:'155cm',hb:'推し活',ig:'ruumei_ud'},
- {id:'Ruura',f:'ruura',c:'#7fd0ff',col:'水色',hear:'聴者',b:'9月27日',from:'神奈川県',h:'152cm',hb:'お風呂で歌うこと',ig:'ruumei_ud'}
+ {id:'RiNA',g:['fa008b60ebcec06874a2ba14d01b979b','79f803c75c6dc55664557ffb248018cd','0698e2b302181b4c14105837c28ffbb7'],f:'rina',c:'#f2f4f8',col:'白',hear:'聴者',b:'4月7日',from:'神奈川県',h:'152cm',hb:'ダーツ',ig:'rina47ud'},
+ {id:'HINATA',g:['4bdc63e2f397e1e14f0922fef224560c','479f380b1afbea71c5c6fa2d2f0e4aea','d2f5bf3846dcd7898b5c14a8d0a11999'],f:'hinata',c:'#5b7cff',col:'青',hear:'聴者',b:'1月7日',from:'神奈川県',h:'156cm',hb:'編み物',ig:'hina_taud17'},
+ {id:'謳歌',g:['025f849b427dc580ae45156c2632a2e6','8c7ac833ec64347f183a316e957a026b','32e9adcaa6917470ea062e4187e94521'],ruby:'ouka',f:'ouka',c:'#a66bff',col:'紫',hear:'ろう者',b:'12月15日',from:'福岡県',h:'160cm',hb:'ゲーム',ig:'ouka_s_'},
+ {id:'Cocoa',g:['8f46490f1b512490298efb395080c874','d56a3e90e066462963be5ca955d97049','740971e535c7c717d1953a4968159a9a'],f:'cocoa',c:'#2fbf71',col:'緑',hear:'難聴',b:'8月6日',from:'神奈川県',h:'161cm',hb:'ゲーム、ダンス、グッズ集め',ig:'co2a_ud'},
+ {id:'MEIKO',g:['c8513a9b879d15a7fb71e2944e697cfd','94c4df936d8db7581a11289f2e4f38a6','b96b8c243cfec470bbbd117652234d7a'],f:'meiko',c:'#ffd23f',col:'黄色',hear:'聴者',b:'6月13日',from:'神奈川県',h:'155cm',hb:'推し活',ig:'ruumei_ud'},
+ {id:'Ruura',g:['0994d066360313f3807c65649840afb9','ffc0eab6194b5bad95cb4fa9353f5113','487e9c1ca9df515ac2b83a36fe9567dc'],f:'ruura',c:'#7fd0ff',col:'水色',hear:'聴者',b:'9月27日',from:'神奈川県',h:'152cm',hb:'お風呂で歌うこと',ig:'ruumei_ud'}
 ];
 $('#mems').innerHTML=M.map((m,i)=>`<button class="mem" type="button" data-i="${i}" style="--c:${m.c}" aria-label="${m.id}のプロフィールを開く"><figure><img src="img/${m.f}.jpg" alt="" loading="lazy" width="640" height="960"><span class="badge">${m.hear}</span></figure><div class="cap"><b>${m.id}</b><span><span class="dot"></span>${m.col}</span></div></button>`).join('');
 const dlg=$('#memDlg');
+const UDF='https://udful.ud-dance.com/wp-content/uploads/2026/07/';
+window.galDots=()=>{const t=$('#galTrack');if(!t)return;const n=t.children.length,i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));$('#galDots').innerHTML=n>1?[...Array(n)].map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join(''):'';document.querySelectorAll('.gnav').forEach(b=>b.hidden=n<2)};
+const galGo=d=>{const t=$('#galTrack');if(t)t.scrollBy({left:d*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+dlg.addEventListener('click',e=>{if(e.target.closest('.prev'))galGo(-1);if(e.target.closest('.nextp'))galGo(1)});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')galGo(-1);if(e.key==='ArrowRight')galGo(1)});
 $('#mems').addEventListener('click',e=>{const b=e.target.closest('.mem');if(!b)return;const m=M[+b.dataset.i];
- $('#dlgBody').innerHTML=`<div class="dl" style="--c:${m.c}"><img src="img/${m.f}.jpg" alt="${m.id}の全身写真。${m.col}の衣装"><div><span class="tag">${m.hear}</span><h3 id="dlgName" style="margin-top:10px"><span class="chrome">${m.id}</span></h3>${m.ruby?`<p class="meta" style="margin:0">${m.ruby}</p>`:''}
+ $('#dlgBody').innerHTML=`<div class="dl" style="--c:${m.c}"><div class="gal" aria-roledescription="カルーセル" aria-label="${m.id}の写真"><div class="track" id="galTrack"><img src="img/${m.f}.jpg" alt="${m.id}の全身写真。${m.col}の衣装">${m.g.map((g,j)=>`<img src="${UDF}${g}-683x1024.jpeg" alt="${m.id}の写真 ${j+2}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();window.galDots&&galDots()">`).join('')}</div><button class="gnav prev" type="button" aria-label="前の写真">‹</button><button class="gnav nextp" type="button" aria-label="次の写真">›</button><div class="gdots" id="galDots"></div></div><div><span class="tag">${m.hear}</span><h3 id="dlgName" style="margin-top:10px"><span class="chrome">${m.id}</span></h3>${m.ruby?`<p class="meta" style="margin:0">${m.ruby}</p>`:''}
  <dl><dt>カラー</dt><dd><span class="dot"></span>${m.col}</dd><dt>誕生日</dt><dd>${m.b}</dd><dt>出身</dt><dd>${m.from}</dd><dt>身長</dt><dd>${m.h}</dd><dt>趣味</dt><dd>${m.hb}</dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/${m.ig}/">@${m.ig}</a></dd></dl></div></div>`;
- if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+ const t=$('#galTrack');t.addEventListener('scroll',()=>galDots(),{passive:true});galDots();
+ t.querySelectorAll('img').forEach(im=>im.addEventListener('load',galDots))});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 /* ---- history (北村仁＆UD DANCERS JAPAN 出演歴、公開情報より) ---- */
