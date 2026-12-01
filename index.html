@@ -205,6 +205,17 @@ dialog form{padding:0 20px 20px;display:flex;justify-content:flex-end}
   .title{gap:18px}
 }
 @media(prefers-reduced-motion:reduce){.mem{transition:none}}
+.sns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.sbox{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.shead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.shead svg{width:30px;height:30px;flex:none;fill:none;stroke:#111217;stroke-width:1.8;stroke-linejoin:round}
+.shead div{flex:1;display:grid;line-height:1.3}.shead b{font-size:17px}.shead span{font-size:14px;color:var(--muted)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14px}
+.embed{padding:18px 16px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.embed blockquote{margin:0!important;width:100%}
+.igcard{padding:18px 16px}.igcard p{margin:0 0 14px;color:var(--muted)}
+.igposts{display:grid;gap:12px;margin-top:14px}
+@media(max-width:760px){.sns{grid-template-columns:1fr}}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px}
 .cside ul{padding-left:1.2em;color:var(--muted)}
 form{display:grid;gap:16px}
@@ -230,7 +241,7 @@ footer img{height:72px;width:auto;margin-bottom:10px}
 <header><div class="nav">
   <a class="logo" href="#top"><img src="img/logo-s-d.png" alt="SENJYU" width="56" height="49"></a>
   <nav aria-label="メインメニュー">
-    <a href="#members">メンバー</a><a href="#schedule">スケジュール</a><a href="#movie">ムービー</a><a href="#about">SENJYUとは</a><a href="#profile">プロフィール</a><a href="omikuji.html">おみくじ占い</a><a href="#fanclub">FANCLUB</a><a href="#blog">ブログ</a>
+    <a href="#members">メンバー</a><a href="#schedule">スケジュール</a><a href="#movie">ムービー</a><a href="#sns">SNS</a><a href="#about">SENJYUとは</a><a href="#profile">プロフィール</a><a href="omikuji.html">おみくじ占い</a><a href="#fanclub">FANCLUB</a><a href="#blog">ブログ</a>
   </nav>
   <a class="work-btn" href="#work">お仕事依頼</a>
 </div></header>
@@ -277,7 +288,26 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   <p class="note"><a href="https://www.youtube.com/@JIN_UDDANCE">チャンネルをもっと見る</a></p>
 </div></section>
 
-<section class="band alt" id="about"><div class="wrap">
+<section class="band alt" id="sns"><div class="wrap">
+  <h2><span class="chrome">SNS</span><span class="lat">FOLLOW</span></h2>
+  <p class="lead">ディレクター北村仁のアカウントで、メンバーの手話ダンスやレッスンの様子を発信しています。</p>
+  <div class="sns">
+    <article class="sbox">
+      <div class="shead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.3 2.2 1.7 3.8 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.6A5.5 5.5 0 1 1 11 10v3.2a2.4 2.4 0 1 0 2.3 2.3V3z"/></svg><div><b>TikTok</b><span>@jin_uddance</span></div><a class="btn ghost sm" href="https://www.tiktok.com/@jin_uddance">TikTokで開く</a></div>
+      <div class="embed" id="ttWrap"><button class="btn" type="button" id="ttLoad">最新の動画をここに表示</button><p class="note">押すとTikTokの動画一覧を読み込みます。</p></div>
+    </article>
+    <article class="sbox">
+      <div class="shead"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><div><b>Instagram</b><span>@jin_uddance0907</span></div><a class="btn ghost sm" href="https://www.instagram.com/jin_uddance0907/">Instagramで開く</a></div>
+      <div class="igcard">
+        <p>リール、ライブの告知、オフショットはInstagramで。メンバーのアカウントは、メンバー紹介の各プロフィールから開けます。</p>
+        <a class="btn" href="https://www.instagram.com/jin_uddance0907/">フォローする</a>
+        <div class="igposts" id="igPosts"></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap">
   <h2><span class="chrome">SENJYUとは</span><span class="lat">ABOUT</span></h2>
   <p class="lead">京都・三十三間堂に並ぶ千手観音。その千の手は、あらゆる声を受けとめ、救いを届けるための手です。SENJYUは、この祈りを未来の大殿に移し、手話とダンスで「音を目で見るライブ」をつくるグループ。聴こえる人にも、聴こえない人にも、同じ熱さで届くステージを目指しています。</p>
   <div class="trio">
@@ -288,7 +318,7 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   <p class="goal"><span class="star"></span> 目標は、聴覚障害のあるメンバーが所属するグループとしての<span class="chrome">メジャーデビュー</span>。</p>
 </div></section>
 
-<section class="band" id="profile"><div class="wrap">
+<section class="band alt" id="profile"><div class="wrap">
   <h2><span class="chrome">プロフィール</span><span class="lat">PROFILE</span></h2>
   <p class="lead">SENJYUは、株式会社ユーディフル（UD ENTERTAINMENT）所属の手話ダンスチーム「UD DANCERS JAPAN」のメンバーが、新しい名前で再出発したグループです。UD DANCERS JAPANは、聴こえる・聴こえない関係なく共にパフォーマンスを創り上げる「日本初の架け橋型手話ダンスチーム」として、ディレクター北村仁とともに全国のイベント、ライブ、メディアで手話ダンスを発信してきました。</p>
   <div class="prof">
@@ -309,7 +339,7 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   <div class="hist" id="hist"></div>
 </div></section>
 
-<section class="band alt" id="jinja"><div class="wrap fc">
+<section class="band" id="jinja"><div class="wrap fc">
   <div>
     <h2><span class="chrome">おみくじ占い</span></h2>
     <p class="lead">生年月日・生まれた時間・場所から、四柱推命で今日の運勢を占う本格おみくじ。何も入れなくても、ふつうのおみくじとして引けます。お賽銭コーナーもあります。</p>
@@ -318,7 +348,7 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   <a href="omikuji.html" aria-label="おみくじ占いへ" style="display:flex;justify-content:center"><svg viewBox="0 0 120 150" width="160" aria-hidden="true"><defs><linearGradient id="tgi" x1="0" x2="1"><stop offset="0" stop-color="#2b2e34"/><stop offset=".35" stop-color="#8e949e"/><stop offset=".55" stop-color="#f4f6f9"/><stop offset=".8" stop-color="#5d626b"/><stop offset="1" stop-color="#1c1e23"/></linearGradient></defs><rect x="54" y="2" width="12" height="40" rx="2" fill="#fffdf8" stroke="#cfd3da"/><text x="60" y="30" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="10" fill="#d23a2a">吉</text><path d="M34 36 L86 36 L98 52 L98 132 L86 146 L34 146 L22 132 L22 52Z" fill="url(#tgi)"/><rect x="22" y="60" width="76" height="4" fill="#d23a2a"/><rect x="22" y="118" width="76" height="4" fill="#d23a2a"/><text x="60" y="88" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="20" fill="#fff">御</text><text x="60" y="110" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="20" fill="#fff">籤</text></svg></a>
 </div></section>
 
-<section class="band" id="fanclub"><div class="wrap fc">
+<section class="band alt" id="fanclub"><div class="wrap fc">
   <div>
     <h2><span class="chrome">SENJYU FAN CLUB</span></h2>
     <p class="lead">入会金・年会費は無料。メールアドレスだけで登録できます。</p>
@@ -328,7 +358,7 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   <div class="fcard" aria-hidden="true"><b>SENJYU OFFICIAL FAN CLUB</b><img src="img/logo-s-d.png" alt=""><i>No. 000001</i></div>
 </div></section>
 
-<section class="band alt" id="blog"><div class="wrap">
+<section class="band" id="blog"><div class="wrap">
   <h2><span class="chrome">ブログ</span><span class="lat">BLOG</span></h2>
   <div class="chips" id="bchips" role="group" aria-label="カテゴリで絞り込む"></div>
   <div class="posts" id="posts"></div>
@@ -336,7 +366,7 @@ footer img{height:72px;width:auto;margin-bottom:10px}
   <p class="note">記事はサンプルです。</p>
 </div></section>
 
-<section class="band" id="work"><div class="wrap cgrid">
+<section class="band alt" id="work"><div class="wrap cgrid">
   <div class="cside">
     <h2><span class="chrome">お仕事依頼</span><span class="lat">CONTACT</span></h2>
     <p class="lead">ライブ・イベント出演、取材、手話ダンスのワークショップ・講演、コラボレーションのご相談を承ります。</p>
@@ -522,9 +552,20 @@ document.addEventListener('click',e=>{if(e.target.id==='moreP'){allP=!allP;drawP
 $('#bchips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;bf=b.dataset.k;drawP()});
 drawP();
 
+/* ---- SNS（タップで読み込み） ---- */
+const IG_POSTS=[]; // 例：'https://www.instagram.com/p/XXXXXXXX/'
+$('#ttLoad').addEventListener('click',()=>{
+  const w=$('#ttWrap');
+  if(!EMBED){w.innerHTML='<p class="note">このプレビューでは表示できません。公開サイトで表示されます。</p><a class="btn" href="https://www.tiktok.com/@jin_uddance">TikTokで見る</a>';return}
+  w.innerHTML='<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@jin_uddance" data-unique-id="jin_uddance" data-embed-type="creator" style="max-width:780px;min-width:288px;"><section><a href="https://www.tiktok.com/@jin_uddance?refer=creator_embed">@jin_uddance</a></section></blockquote>';
+  const s=document.createElement('script');s.async=true;s.src='https://www.tiktok.com/embed.js';document.body.appendChild(s);
+});
+if(IG_POSTS.length&&EMBED){$('#igPosts').innerHTML=IG_POSTS.map(u=>`<blockquote class="instagram-media" data-instgrm-permalink="${u}" data-instgrm-version="14" style="margin:0;min-width:0;width:100%"></blockquote>`).join('');
+  const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';document.body.appendChild(s)}
+
 /* ---- 現在地のハイライト ---- */
 {const links=[...document.querySelectorAll('.nav nav a[href^="#"], .tabbar a[href^="#"]')];
- const secs=['top','members','schedule','movie','about','profile','fanclub','blog','work'].map(id=>document.getElementById(id)).filter(Boolean);
+ const secs=['top','members','schedule','movie','sns','about','profile','fanclub','blog','work'].map(id=>document.getElementById(id)).filter(Boolean);
  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'true':'false'))}})},{rootMargin:'-45% 0px -50% 0px'});
  secs.forEach(s=>io.observe(s));}
 
