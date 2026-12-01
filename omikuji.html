@@ -127,6 +127,29 @@ td small{color:var(--muted);font-size:13px}
   .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 }
+/* ===== ライトなおみくじ ===== */
+.drawarea{display:flex;justify-content:center}
+.tubebtn{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:16px;padding:10px;border-radius:16px}
+.tubebtn svg{width:min(220px,56vw);height:auto}
+.tubebtn:focus-visible{outline:3px solid var(--tb-ink,#0b7d77);outline-offset:4px}
+.tubebtn:disabled{opacity:.7}
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;margin-top:8px}
+.res .slip{grid-column:1/-1}
+.res .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lucky-m{margin:0;border:1.5px solid #0d0e11;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:#fff}
+.lucky-m img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 6%;background:#e9ebef;border-right:6px solid var(--c);display:block}
+.lucky-m figcaption{padding:16px}
+.k{display:block;font-size:13px;font-weight:800;color:var(--tb-ink,#0b7d77)}
+.lucky-m b{display:block;font:600 26px/1.2 Unbounded,sans-serif;margin:4px 0 8px}
+.lucky-m p{margin:0;color:#3d424a}
+.lucky-m .dot{background:var(--c)}
+.signcard{border:1.5px solid #0d0e11;border-radius:10px;background:#fff;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.signcard .art svg{width:100%;height:auto;display:block}
+.signcard b{display:block;font:800 26px/1.3 "Shippori Mincho B1",serif;margin:2px 0 6px}
+.signcard p{margin:0}
+.again{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+@media(max-width:800px){.res{grid-template-columns:1fr}.res .cats{grid-template-columns:1fr}}
+@media(max-width:420px){.lucky-m{grid-template-columns:1fr}.lucky-m img{aspect-ratio:4/5;border-right:0;border-bottom:6px solid var(--c)}}
 /* ===== ティファニーブルーの差し色（視認性アップ） ===== */
 :root{--tb:#81d8d0;--tb-ink:#0b7d77;--tb-soft:#eef9f8;--tb-deep:#072624}
 a{color:var(--tb-ink)}
@@ -219,41 +242,24 @@ th{background:var(--k);color:#fff}
 <main>
   <div class="hero">
     <svg viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#2b2e34"/><stop offset=".35" stop-color="#8e949e"/><stop offset=".55" stop-color="#f4f6f9"/><stop offset=".8" stop-color="#5d626b"/><stop offset="1" stop-color="#1c1e23"/></linearGradient></defs><rect x="54" y="2" width="12" height="40" rx="2" fill="#fffdf8" stroke="#cfd3da"/><text x="60" y="30" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="10" fill="#d23a2a">吉</text><path d="M34 36 L86 36 L98 52 L98 132 L86 146 L34 146 L22 132 L22 52Z" fill="url(#tg)"/><rect x="22" y="60" width="76" height="4" fill="#d23a2a"/><rect x="22" y="118" width="76" height="4" fill="#d23a2a"/><text x="60" y="88" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="20" fill="#fff">御</text><text x="60" y="110" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="20" fill="#fff">籤</text></svg>
-    <div><h1><span class="chrome">おみくじ占い</span></h1><p>四柱推命で占う、SENJYUの本格おみくじ。お賽銭で応援もできます。</p></div>
+    <div><h1><span class="chrome">おみくじ占い</span></h1><p>タップするだけで引ける、SENJYUのおみくじ。お賽銭で応援もできます。</p></div>
   </div>
 
   <section id="omikuji">
     <h2>おみくじ</h2>
-    <p class="lead">生年月日を入れると、四柱推命であなたの命式を出し、今日の干支との相性から運勢を占います。入れなければ、ふつうのおみくじとして引けます。</p>
-    <div class="grid">
-      <div class="box">
-        <form id="f" novalidate>
-          <label><span>生年月日 <small>（任意）</small></span><input id="bd" type="date" min="1900-01-01" max="2099-12-31"></label>
-          <div class="row2">
-            <label><span>生まれた時間 <small>（任意）</small></span><input id="bt" type="time"></label>
-            <label><span>生まれた場所 <small>（任意）</small></span><select id="bp"></select></label>
-          </div>
-          <div class="row2" id="abroad" hidden>
-            <label><span>経度 <small>（東経は＋）</small></span><input id="lon" type="number" step="0.01" min="-180" max="180" placeholder="例：-74.00"></label>
-            <label><span>UTCとの時差 <small>（時間）</small></span><input id="tz" type="number" step="0.5" min="-12" max="14" placeholder="例：-5"></label>
-          </div>
-          <label class="check"><input id="keep" type="checkbox">この端末に覚えておく</label>
-          <p class="note" style="margin-top:-6px">入力した生年月日はこの端末の中だけで計算され、どこにも送信されません。</p>
-          <button class="btn" type="submit" id="draw">おみくじを引く</button>
-        </form>
-      </div>
-      <div class="tube">
+    <p class="lead">筒をタップすると、おみくじが引けます。今日のラッキーメンバーと、イラストつきの「今日の手話」も一緒に。</p>
+    <div class="drawarea">
+      <button class="tubebtn" type="button" id="draw" aria-label="おみくじを引く">
         <svg id="tubeSvg" viewBox="0 0 200 260" aria-hidden="true">
           <defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#2b2e34"/><stop offset=".35" stop-color="#8e949e"/><stop offset=".55" stop-color="#f4f6f9"/><stop offset=".8" stop-color="#5d626b"/><stop offset="1" stop-color="#1c1e23"/></linearGradient></defs>
-          <rect x="92" y="6" width="16" height="60" rx="3" fill="#fffdf8" stroke="#cfd3da"/><text x="100" y="46" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="13" fill="#d23a2a" writing-mode="tb">吉</text>
+          <rect x="92" y="6" width="16" height="60" rx="3" fill="#fffdf8" stroke="#cfd3da"/><text x="100" y="46" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="13" fill="#d23a2a">吉</text>
           <path d="M60 56 L140 56 L156 80 L156 236 L140 252 L60 252 L44 236 L44 80Z" fill="url(#wood)"/>
-          <rect x="44" y="96" width="112" height="6" fill="#d23a2a"/><rect x="44" y="210" width="112" height="6" fill="#d23a2a"/>
-          <text x="100" y="168" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="34" fill="#fff" writing-mode="tb" letter-spacing="4">御籤</text>
+          <rect x="44" y="96" width="112" height="6" fill="#81d8d0"/><rect x="44" y="210" width="112" height="6" fill="#81d8d0"/>
+          <text x="100" y="150" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="34" fill="#fff">御</text><text x="100" y="190" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="34" fill="#fff">籤</text>
         </svg>
-        <p class="note" id="mode">いまは「ふつうのおみくじ」です</p>
-      </div>
+        <span class="btn">タップして引く</span>
+      </button>
     </div>
-
     <div id="result" hidden aria-live="polite"></div>
   </section>
 
@@ -289,119 +295,77 @@ th{background:var(--k);color:#fff}
       <div class="counter" id="counter" hidden><span>みんなの参拝 <b id="cnt"></b> 回</span><span>仮想お賽銭の合計 <b id="sum"></b> 円</span></div>
     </div>
   </section>
-  <p class="note">おみくじと四柱推命はエンターテインメントです。命式は日本標準時を基準に、生まれた場所の経度と均時差で真太陽時に補正して計算しています（日付の変わり目は0時、年は立春、月は節入りで区切ります。1948〜51年のサマータイムは考慮していません）。</p>
+  <p class="note">おみくじはエンターテインメントです。</p>
 </main>
 
-<script src="bazi.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
-const B=window.Bazi;
 const SB_URL='https://gsyimglkeguawpsgwigm.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdzeWltZ2xrZWd1YXdwc2d3aWdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMjI4NTQsImV4cCI6MjExMTU5ODg1NH0.xtetyxZZ9fYU4OEvpF27MnWrWOdGyK8EM_JvXzgpq-Y';
 
 /* ---- data ---- */
-const PREF=[['北海道',141.35],['青森',140.74],['岩手',141.15],['宮城',140.87],['秋田',140.10],['山形',140.36],['福島',140.47],['茨城',140.45],['栃木',139.88],['群馬',139.06],['埼玉',139.65],['千葉',140.12],['東京',139.69],['神奈川',139.64],['新潟',139.02],['富山',137.21],['石川',136.63],['福井',136.22],['山梨',138.57],['長野',138.18],['岐阜',136.72],['静岡',138.38],['愛知',136.91],['三重',136.51],['滋賀',135.87],['京都',135.76],['大阪',135.52],['兵庫',135.18],['奈良',135.83],['和歌山',135.17],['鳥取',134.24],['島根',133.05],['岡山',133.93],['広島',132.46],['山口',131.47],['徳島',134.56],['香川',134.04],['愛媛',132.77],['高知',133.53],['福岡',130.42],['佐賀',130.30],['長崎',129.87],['熊本',130.74],['大分',131.61],['宮崎',131.42],['鹿児島',130.56],['沖縄',127.68]];
-$('#bp').innerHTML='<option value="">わからない</option>'+PREF.map(([n],i)=>`<option value="${i}">${n}</option>`).join('')+'<option value="abroad">海外</option>';
-$('#bp').addEventListener('change',()=>$('#abroad').hidden=$('#bp').value!=='abroad');
+const MEMBER=[
+ {n:'RiNA',f:'rina',c:'#f2f4f8',col:'白',hb:'ダーツ',item:'まっすぐ狙いを定める気持ち',tip:'ダーツが趣味のRiNAのように、今日は目標をひとつに絞ると当たりやすい日。'},
+ {n:'HINATA',f:'hinata',c:'#5b7cff',col:'青',hb:'編み物',item:'手作りのもの',tip:'編み物が好きなHINATAのように、ひと目ずつ丁寧に進めると、大きな形になる日。'},
+ {n:'謳歌',f:'ouka',c:'#a66bff',col:'紫',hb:'ゲーム',item:'お気に入りのゲーム',tip:'ゲーム好きの謳歌のように、楽しみながら挑戦するとレベルアップできる日。'},
+ {n:'Cocoa',f:'cocoa',c:'#2fbf71',col:'緑',hb:'ゲーム、ダンス、グッズ集め',item:'お気に入りのグッズ',tip:'ダンスもグッズ集めも好きなCocoaのように、好きなことを全部楽しむと運が集まる日。'},
+ {n:'MEIKO',f:'meiko',c:'#ffd23f',col:'黄色',hb:'推し活',item:'推しの写真',tip:'推し活が趣味のMEIKOのように、好きなものを全力で応援すると、自分にも元気が返ってくる日。'},
+ {n:'Ruura',f:'ruura',c:'#7fd0ff',col:'水色',hb:'お風呂で歌うこと',item:'ゆっくりつかるお風呂',tip:'お風呂で歌うのが好きなRuuraのように、ひと息ついて気持ちをほどくと、いい流れがくる日。'}];
+const LV=[['大吉',18,'最高の追い風。思いきって一歩を。'],['中吉',22,'いい流れ。いつもより少しだけ前へ。'],['小吉',22,'小さな幸せを数えるほど、運が積み重なる。'],['吉',24,'いつもどおりが、いちばんの開運。'],['末吉',14,'後半ほど運が上がる。今日は種をまく日に。']];
+const LOVE=['笑顔がきっかけになる。','自分から挨拶すると吉。','素直なひと言が届く。','共通の「好き」で距離が縮まる。','焦らず自然体で。'];
+const WORK=['メモをとると、いいアイデアが残る。','丁寧さが評価される。','仲間と動くとはかどる。','早めのスタートが吉。','新しいことに少しだけ挑戦を。'];
+const MONEY=['好きなものへの出費は心の栄養に。','衝動買いはひと晩おいてから。','小さな節約が実を結ぶ。','思わぬところでラッキーが。','いつもより計画的に。'];
+const SIGNS=[
+ {w:'ありがとう',how:'左手の甲の上に、右手を垂直に立てて乗せ、そのまま上へ上げる。',art:'thanks'},
+ {w:'大丈夫',how:'右手の指先を左胸に当て、そのまま右胸へ移す。',art:'ok'},
+ {w:'がんばる',how:'両手のこぶしを胸の前で、2回ほど下に引き下ろす。',art:'fight'},
+ {w:'好き',how:'親指と人差し指を開いてのど元に当て、閉じながら下へ下ろす。',art:'like'},
+ {w:'うれしい',how:'両手のひらを胸の前で、交互に上下させる。',art:'happy'},
+ {w:'おめでとう',how:'両手をすぼめて上に向け、ぱっと開きながら上げる。',art:'congrats'}];
 
-const ECOL=['#2fbf71','#e0457b','#d9a400','#9aa0a9','#3b6fe0'];
-const MEMBER=[{n:'Cocoa',c:'#2fbf71'},{n:'謳歌',c:'#a66bff'},{n:'MEIKO',c:'#ffd23f'},{n:'RiNA',c:'#f2f4f8'},{n:'HINATA',c:'#5b7cff'},{n:'Ruura',c:'#7fd0ff'}];
-const EL_MEMBER=[[0],[1],[2],[3],[4,5]];
-const DM_TXT=['大樹のようにまっすぐ伸びるリーダー気質。','草花のようにしなやかで、人とつながる力。','太陽のように明るく、周りを照らすムードメーカー。','灯火のように繊細な感性と、内に秘めた情熱。','山のようにどっしりした包容力と安定感。','田畑のように人を育てる面倒見のよさ。','鉄のような決断力と行動力。白黒はっきり。','宝石のように磨かれるほど輝く美意識。','大海のようにスケールの大きい自由な発想。','雨露のように静かに周りを潤す、思慮深さ。'];
-const TG={
- '比肩':['自分らしさを貫くと道がひらける日。','自分のペースで集中すると成果あり。','飾らない自然体がいちばんの魅力。','計画どおりに使えば安定。'],
- '劫財':['仲間と競い合って伸びる日。','チームで動くと吉。張り合いすぎには注意。','ライバルが現れても焦らずに。','付き合いの出費は予算を決めて。'],
- '食神':['楽しむ心が運を呼ぶ日。','アイデアが次々に浮かぶ。メモを忘れずに。','笑顔がきっかけになる。','好きなものへの出費は心の栄養に。'],
- '傷官':['表現力が冴える日。','こだわりが光る。言葉は丁寧に選んで。','本音を伝える勇気が実を結ぶ。','衝動買いはひと晩おいてから。'],
- '偏財':['行動範囲が広がる日。','新しい人とのつながりがチャンスに。','思いがけない出会いの予感。','臨時収入の気配。使い道は計画的に。'],
- '正財':['コツコツ続けたことが実を結ぶ日。','丁寧な仕事が評価される。','誠実さがまっすぐ伝わる。','堅実に貯めるとよい。'],
- '偏官':['挑戦に強い日。','急な頼まれごとはチャンスの入口。','少し勇気を出して自分から。','勝負より守りが吉。'],
- '正官':['信頼を集める日。','責任ある役目を任されそう。','礼儀正しさが好印象に。','決まりごとを守ると安定。'],
- '偏印':['ひらめきが冴える日。','新しい学びに手を伸ばすと吉。','ひとりの時間も大切に。','まずは情報を集めてから。'],
- '印綬':['学びと守りの日。','先輩や先生から助けがある。','安心できる人がそばにいる。','知識への投資が将来の財に。']};
-const LV=[['大吉','叶う。思い切って一歩を。','心身ともに絶好調。','来る。うれしい知らせつき。','千の手があなたを押し上げる日。迷わず進んで。'],
- ['中吉','努力を続ければ叶う。','良好。睡眠を大切に。','少し遅れて来る。','追い風が吹いている。いつもより一歩だけ前へ。'],
- ['小吉','少しずつ近づいている。','こまめな水分補給を。','便りがある。','小さな幸せを数えるほど、運が積み重なる。'],
- ['吉','焦らなければ叶う。','ストレッチで整う。','来るが時間がかかる。','いつもどおりが、いちばんの開運。'],
- ['末吉','今は準備のとき。','無理をせず、早めに休んで。','待つより、こちらから動いて。','後半に向けて運が上がっていく。種をまく日に。'],
- ['凶','今は種まき。花はあとで咲く。','早寝早起きで回復。','便りなし。焦らずに。','凶は「ここから上がるだけ」のしるし。手を合わせて、深呼吸。']];
-const SIGNS=[['ありがとう','左手の甲の上に、右手を垂直に立てて乗せ、そのまま上へ上げる。'],['大丈夫','右手の指先を左胸に当て、そのまま右胸へ移す。'],['がんばる','両手のこぶしを胸の前で、2回ほど下に引き下ろす。'],['好き','親指と人差し指を開いてのど元に当て、閉じながら下へ下ろす。'],['うれしい','両手のひらを胸の前で、交互に上下させる。'],['おめでとう','両手をすぼめて上に向け、ぱっと開きながら上げる。']];
-
-/* ---- rng ---- */
-const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-
-/* ---- saved input ---- */
-try{const s=JSON.parse(localStorage.getItem('senjyu-birth')||'null');if(s){$('#bd').value=s.bd||'';$('#bt').value=s.bt||'';$('#bp').value=s.bp??'';$('#lon').value=s.lon||'';$('#tz').value=s.tz||'';$('#keep').checked=true;$('#abroad').hidden=$('#bp').value!=='abroad'}}catch(e){}
-const modeTxt=()=>{$('#mode').textContent=$('#bd').value?'四柱推命で占います':'いまは「ふつうのおみくじ」です'};
-$('#bd').addEventListener('input',modeTxt);modeTxt();
-
-const nowJST=()=>{const d=new Date(Date.now()+9*3600e3);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()}};
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---- 手話のイラスト（イメージ図） ---- */
+const K='#0d0e11',T='#0b7d77',SK='#f6d9c4';
+const bust=()=>`<rect width="220" height="200" rx="14" fill="#eef9f8"/><path d="M40 200 C44 150 70 130 110 130 C150 130 176 150 180 200Z" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="110" cy="70" r="30" fill="${SK}" stroke="${K}" stroke-width="2.5"/><path d="M80 62 C84 34 136 34 140 62 C130 48 92 48 80 62Z" fill="${K}"/><circle cx="100" cy="72" r="2.6" fill="${K}"/><circle cx="120" cy="72" r="2.6" fill="${K}"/><path d="M102 84 Q110 90 118 84" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+const flat=(x,y,w,h,r=0)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${Math.min(w,h)/2}" fill="${SK}" stroke="${K}" stroke-width="2.5" transform="rotate(${r} ${x} ${y})"/>`;
+const fist=(x,y)=>`<rect x="${x-14}" y="${y-13}" width="28" height="26" rx="9" fill="${SK}" stroke="${K}" stroke-width="2.5"/><path d="M${x-8} ${y-4}h16M${x-8} ${y+3}h16" stroke="${K}" stroke-width="1.6"/>`;
+const arr=(d)=>`<path d="${d}" stroke="${T}" stroke-width="3.5" fill="none" stroke-linecap="round" marker-end="url(#ah)"/>`;
+const defs=`<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${T}"/></marker></defs>`;
+const ART={
+ thanks:()=>flat(110,158,70,16)+flat(112,138,14,40)+arr('M132 146 L132 112'),
+ ok:()=>flat(140,160,16,40,-30)+arr('M138 140 Q110 124 84 140'),
+ fight:()=>fist(84,146)+fist(136,146)+arr('M60 132 L60 170')+arr('M160 132 L160 170')+`<text x="110" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="${T}">×2</text>`,
+ like:()=>`<rect x="96" y="96" width="26" height="22" rx="8" fill="${SK}" stroke="${K}" stroke-width="2.5"/><path d="M98 100 L84 92 M120 100 L132 90" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M98 100 L84 92 M120 100 L132 90" stroke="${SK}" stroke-width="2" stroke-linecap="round"/>`+arr('M146 104 L146 148')+`<rect x="98" y="150" width="24" height="22" rx="8" fill="${SK}" stroke="${K}" stroke-width="2.5" opacity=".9"/><path d="M104 150 l6 -6 l6 6" stroke="${K}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`,
+ happy:()=>flat(82,150,16,40)+flat(138,150,16,40)+arr('M62 160 L62 130')+arr('M158 130 L158 160'),
+ congrats:()=>`<circle cx="88" cy="166" r="11" fill="${SK}" stroke="${K}" stroke-width="2.5"/><circle cx="132" cy="166" r="11" fill="${SK}" stroke="${K}" stroke-width="2.5"/>`+arr('M88 150 L74 116')+arr('M132 150 L146 116')+[[-1],[1]].map(([s])=>[0,1,2].map(i=>`<path d="M${110+s*(34+i*8)} ${104-i*6} l${s*8} -8" stroke="${T}" stroke-width="3" stroke-linecap="round"/>`).join('')).join('')};
+const signSVG=s=>`<svg viewBox="0 0 220 200" role="img" aria-label="手話「${s.w}」のイメージ図">${defs}${bust()}${ART[s.art]()}</svg>`;
 
 /* ---- draw ---- */
-$('#f').addEventListener('submit',ev=>{ev.preventDefault();
-  const keep=$('#keep').checked,data={bd:$('#bd').value,bt:$('#bt').value,bp:$('#bp').value,lon:$('#lon').value,tz:$('#tz').value};
-  try{keep?localStorage.setItem('senjyu-birth',JSON.stringify(data)):localStorage.removeItem('senjyu-birth')}catch(e){}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const pickLv=()=>{let r=Math.random()*100,a=0;for(const l of LV){a+=l[1];if(r<a)return l}return LV[3]};
+$('#draw').addEventListener('click',()=>{
   const t=$('#tubeSvg');t.classList.remove('shake');void t.getBoundingClientRect();t.classList.add('shake');
+  try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(_){}
   $('#draw').disabled=true;
-  setTimeout(()=>{$('#draw').disabled=false;render(data)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:900);
+  setTimeout(()=>{$('#draw').disabled=false;render()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:900);
 });
-
-function render(data){
-  const T=nowJST(),todayP=B.calc({...T});
-  let lv,god,favE=null,chartHTML='',seedStr,why=[],no;
-  if(data.bd){
-    const [y,m,d]=data.bd.split('-').map(Number);
-    const o={y,m,d};
-    if(data.bt){const [h,mi]=data.bt.split(':').map(Number);o.hour=h;o.minute=mi}
-    if(data.bp==='abroad'){const lon=parseFloat(data.lon),tz=parseFloat(data.tz);if(Number.isFinite(lon))o.lon=lon;if(Number.isFinite(tz))o.tz=tz}
-    else if(data.bp!==''&&data.bp!=null){o.lon=PREF[+data.bp][1]}
-    const ch=B.calc(o),an=B.analyze(ch),dl=B.daily(ch,an,{...T});
-    seedStr=data.bd+data.bt+data.bp+T.y+T.m+T.d;
-    const r=rng(hash(seedStr));const sc=dl.sc+(r()-.5)*1.2;
-    lv=sc>=3.5?0:sc>=2?1:sc>=1?2:sc>=0?3:sc>=-1.5?4:5;
-    god=dl.ts.name;favE=an.favE;why=dl.why;no=(hash(seedStr)%99)+1;
-    const P=[['時柱',ch.hour],['日柱',ch.day],['月柱',ch.month],['年柱',ch.year]];
-    const cell=p=>p?`<td class="gz"><span>${B.STEMS[p.s]}</span><span>${B.BRANCHES[p.b]}</span></td>`:'<td class="gz"><small>時刻不明</small></td>';
-    const tg=(p,k)=>p?`<td><small>${k==='dm'?'日主':B.tenGod(ch.day.s,p.s,'s').name}</small></td>`:'<td></td>';
-    const el=(p)=>p?`<td><small>${B.ELEM[B.STEM_E[p.s]]}・${B.ELEM[B.BR_E[p.b]]}</small></td>`:'<td></td>';
-    const max=Math.max(...an.cnt,1);
-    chartHTML=`<div class="chart box">
-      <h3>あなたの命式</h3>
-      <table><thead><tr>${P.map(([n],i)=>`<th${i===1?' class="dm"':''}>${n}</th>`).join('')}</tr></thead>
-      <tbody><tr>${P.map(([,p],i)=>cell(p).replace('<td','<td'+(i===1?' style="background:#fff7f5"':''))).join('')}</tr>
-      <tr>${P.map(([,p],i)=>tg(p,i===1?'dm':'')).join('')}</tr><tr>${P.map(([,p])=>el(p)).join('')}</tr></tbody></table>
-      <p style="margin:16px 0 0"><b>日主（あなた自身）は「${B.STEMS[ch.day.s]}」＝${B.ELEM[B.STEM_E[ch.day.s]]}。</b>${DM_TXT[ch.day.s]}</p>
-      <div class="five">${an.cnt.map((c,i)=>`<div style="--c:${ECOL[i]}"><span>${B.ELEM[i]}</span><i style="width:${Math.max(4,c/max*100)}%"></i><span>${c}</span></div>`).join('')}</div>
-      <div class="tags"><span class="tag">${an.strong?'身強（エネルギーが強め）':'身弱（まわりの助けで伸びる）'}</span><span class="tag">用神：${an.favE.map(e=>B.ELEM[e]).join('・')}</span>${ch.trueSolar?`<span class="tag">真太陽時 ${ch.trueSolar.h}:${String(ch.trueSolar.m).padStart(2,'0')}（${ch.trueSolar.corr>=0?'+':''}${Math.round(ch.trueSolar.corr)}分）</span>`:''}</div>
-      <ul class="why">${why.map(w=>`<li>${esc(w)}</li>`).join('')}<li>今日は ${todayP.year.name}年 ${todayP.month.name}月 ${todayP.day.name}日</li></ul>
-    </div>`;
-  }else{
-    const r=Math.random(),w=[16,20,20,22,14,8];let a=0;lv=5;for(let i=0;i<6;i++){a+=w[i]/100;if(r<a){lv=i;break}}
-    const keys=Object.keys(TG);god=keys[Math.floor(Math.random()*10)];seedStr=String(Math.random());no=Math.floor(Math.random()*99)+1;
-  }
-  const r2=rng(hash(seedStr+'L'));
-  const memIdx=favE?EL_MEMBER[favE[Math.floor(r2()*favE.length)]]:[Math.floor(r2()*6)];
-  const mem=MEMBER[memIdx[Math.floor(r2()*memIdx.length)]];
-  const sign=SIGNS[Math.floor(r2()*SIGNS.length)];
-  const L=LV[lv],G=TG[god];
-  $('#result').innerHTML=`<div class="slip">
-    <div class="fortune"><span class="no">第${['〇','一','二','三','四','五','六','七','八','九'][Math.floor(no/10)%10]}${['〇','一','二','三','四','五','六','七','八','九'][no%10]}番</span><b>${L[0]}</b><span class="seal">SEN<br>JYU</span></div>
-    <div class="body">
-      <p class="poem">${L[4]}</p>
-      <p class="sub">今日のあなたの星は「${god}」。${G[0]}</p>
-      <dl class="cats">
-        <div><dt>願望</dt><dd>${L[1]}</dd></div><div><dt>仕事・学業</dt><dd>${G[1]}</dd></div>
-        <div><dt>恋愛</dt><dd>${G[2]}</dd></div><div><dt>金運</dt><dd>${G[3]}</dd></div>
-        <div><dt>健康</dt><dd>${L[2]}</dd></div><div><dt>待ち人</dt><dd>${L[3]}</dd></div>
-      </dl>
-      <div class="lucky"><span class="pill" style="--c:${mem.c}"><i class="dot"></i>ラッキーメンバー：${mem.n}</span>${favE?`<span class="pill" style="--c:${ECOL[favE[0]]}"><i class="dot"></i>ラッキー五行：${favE.map(e=>B.ELEM[e]).join('・')}</span>`:''}</div>
-      <div class="sign"><b>今日の手話「${sign[0]}」</b><br>${sign[1]}</div>
-    </div></div>${chartHTML}
-    <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn ghost" type="button" id="again">${data.bd?'入力を変えて占う':'もう一度引く'}</button><a class="btn ghost" href="#saisen">お賽銭へ</a></div>`;
+function render(){
+  const L=pickLv(),m=pick(MEMBER),s=pick(SIGNS),no=Math.floor(Math.random()*99)+1;
+  const kan=n=>['〇','一','二','三','四','五','六','七','八','九'][n];
+  $('#result').innerHTML=`<div class="res" style="--c:${m.c}">
+    <div class="slip">
+      <div class="fortune"><span class="no">第${kan(Math.floor(no/10))}${kan(no%10)}番</span><b>${L[0]}</b><span class="seal">SEN<br>JYU</span></div>
+      <div class="body">
+        <p class="poem">${L[2]}</p>
+        <dl class="cats"><div><dt>恋愛</dt><dd>${pick(LOVE)}</dd></div><div><dt>仕事・学業</dt><dd>${pick(WORK)}</dd></div><div><dt>金運</dt><dd>${pick(MONEY)}</dd></div></dl>
+      </div>
+    </div>
+    <figure class="lucky-m"><img src="img/${m.f}.jpg" alt="今日のラッキーメンバー ${m.n}の写真"><figcaption><span class="k">今日のラッキーメンバー</span><b>${m.n}</b><p>${m.tip}</p>
+      <div class="lucky"><span class="pill"><i class="dot"></i>ラッキーカラー：${m.col}</span><span class="pill">ラッキーアイテム：${m.item}</span></div></figcaption></figure>
+    <div class="signcard"><div class="art">${signSVG(s)}</div><div><span class="k">今日の手話</span><b>「${s.w}」</b><p>${s.how}</p><p class="note">イラストは動きのイメージです。</p></div></div>
+  </div>
+  <div class="again"><button class="btn ghost" type="button" id="again">もう一度引く</button><a class="btn ghost" href="#saisen">お賽銭へ</a></div>`;
   $('#result').hidden=false;$('#result').scrollIntoView({block:'start'});
-  $('#again').addEventListener('click',()=>{data.bd?$('#omikuji').scrollIntoView():$('#f').requestSubmit()});
+  $('#again').addEventListener('click',()=>$('#draw').click());
 }
 
 /* ---- saisen ---- */
