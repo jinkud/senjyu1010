@@ -92,6 +92,19 @@ textarea{min-height:140px;resize:vertical}
   .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 }
+/* ===== 有料会員 ===== */
+.m-only{display:none}@media(max-width:800px){.m-only{display:inline-flex}}
+.res2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;margin-top:18px;align-items:start}
+.res2 .ph{border-radius:10px;overflow:hidden;background:#e9ebef;aspect-ratio:3/4}
+.res2 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block}
+.res2 .fz{font:800 clamp(44px,8vw,64px)/1 "Shippori Mincho B1",serif;color:#d23a2a}
+.res2 .sg svg{width:100%;max-width:280px;height:auto;display:block;margin-top:10px}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:16px}
+.phgrid figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.phgrid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#eee}
+.phgrid figcaption{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 6px;font-size:12px}
+.phgrid button{border:0;background:none;color:#c2185b;font-weight:700;cursor:pointer;min-height:32px}
+@media(max-width:600px){.res2{grid-template-columns:1fr}}
 /* ===== ティファニーブルーの差し色（視認性アップ） ===== */
 :root{--tb:#81d8d0;--tb-ink:#0b7d77;--tb-soft:#eef9f8;--tb-deep:#072624}
 a{color:var(--tb-ink)}
@@ -189,9 +202,10 @@ th{background:var(--k);color:#fff}
     <div class="hero">
       <div>
         <h1><span class="chrome">SENJYU<br>FAN CLUB</span></h1>
-        <p class="lead">SENJYUの公式ファンクラブ。入会金・年会費は無料です。メールアドレスだけで登録できます。</p>
+        <p class="lead">SENJYUの公式ファンクラブ（月額500円・税込）。まずメールアドレスで登録してから、お支払いに進みます。</p>
         <p class="count" id="count" hidden>ただいまの会員数 <b id="countN"></b> 人</p>
         <ul class="perks">
+          <li><b>毎日1回の特別おみくじ</b><span>メンバーのオフショットつき。会員だけの、良い運勢が出やすいおみくじ。</span></li>
           <li><b>デジタル会員証</b><span>会員番号と推しメン入りのクロームカード。メンバーカラーに光ります。</span></li>
           <li><b>会員限定ブログ・動画</b><span>ここでしか見られない投稿と、ライブ映像・メイキング。</span></li>
           <li><b>チケット先行・限定お知らせ</b><span>一般発売より先に、ライブやイベントの受付をご案内します。</span></li>
@@ -206,7 +220,7 @@ th{background:var(--k);color:#fff}
           <label>メールアドレス<input id="a-email" type="email" autocomplete="email" required></label>
           <label>パスワード（8文字以上）<input id="a-pass" type="password" autocomplete="new-password" minlength="8" required></label>
           <p class="msg" id="a-msg" aria-live="polite"></p>
-          <button class="btn" id="a-btn" type="submit">無料で入会する</button>
+          <button class="btn" id="a-btn" type="submit">登録して入会へ進む</button>
           <button class="linkbtn" id="a-forgot" type="button" hidden>パスワードを忘れた方</button>
           <p class="small" id="a-note">登録後に確認メールが届きます。メール内のリンクを押してから、ここでログインしてください。</p>
         </form>
@@ -240,6 +254,33 @@ th{background:var(--k);color:#fff}
     </div>
   </section>
 
+  <!-- paywall -->
+  <section id="v-pay" hidden>
+    <div class="hero">
+      <div>
+        <h1><span class="chrome">SENJYU<br>FAN CLUB</span></h1>
+        <p class="lead">月額500円（税込）の有料ファンクラブです。いつでもマイページから解約できます。</p>
+        <a class="btn m-only" href="#payBox" style="margin:0 0 18px">入会する（月500円）</a>
+        <ul class="perks">
+          <li><b>毎日1回の特別おみくじ</b><span>メンバーのオフショットつき。会員だけの、いつもより良い運勢が出やすいおみくじ。</span></li>
+          <li><b>会員限定オフショット・ブログ・動画</b><span>ここでしか見られない写真と投稿。</span></li>
+          <li><b>チケット先行・限定お知らせ</b><span>一般発売より先に、ライブやイベントの受付をご案内。</span></li>
+          <li><b>デジタル会員証</b><span>会員番号と推しメン入りのカード。</span></li>
+        </ul>
+      </div>
+      <div class="box" id="payBox">
+        <h2 style="margin-bottom:6px;font-size:26px">有料会員になる</h2>
+        <p class="small" style="margin:0 0 16px"><span id="pay-hello"></span>カード決済（Stripe）で、毎月自動で更新されます。</p>
+        <p style="font:800 40px/1 Unbounded,sans-serif;margin:0 0 4px">¥500<small style="font:700 15px 'M PLUS 1p',sans-serif"> / 月（税込）</small></p>
+        <p class="small" style="margin:0 0 18px">お申し込みの日から毎月同じ日に請求されます。解約すると次の更新日から請求が止まります。</p>
+        <button class="btn" id="payBtn" type="button" style="width:100%">月500円で入会する</button>
+        <p class="msg" id="pay-msg" aria-live="polite"></p>
+        <p class="small">お申し込みの前に<a href="legal.html">利用規約・特定商取引法に基づく表記</a>をご確認ください。</p>
+        <button class="btn ghost sm" id="logout2" type="button">ログアウト</button>
+      </div>
+    </div>
+  </section>
+
   <!-- member area -->
   <section id="v-in" hidden>
     <div class="top">
@@ -265,13 +306,58 @@ th{background:var(--k);color:#fff}
             <p class="msg" id="e-msg" aria-live="polite"></p>
             <button class="btn sm" type="submit">保存する</button>
           </form>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
+            <p class="small" style="margin:0 0 8px">会員ステータス：<b id="c-status"></b></p>
+            <button class="btn ghost sm" id="portal" type="button">お支払い・解約の手続き</button>
+            <p class="msg" id="pt-msg" aria-live="polite"></p>
+          </div>
         </div>
+      </div>
+    </div>
+    <div data-pane="omikuji" hidden>
+      <div class="box daily">
+        <h3 style="margin-bottom:6px">今日の特別おみくじ</h3>
+        <p class="small" style="margin:0 0 16px">会員だけの、1日1回のおみくじ。メンバーのオフショットつきです。日付は日本時間の0時で変わります。</p>
+        <button class="btn" id="drawDaily" type="button">今日の特別おみくじを引く</button>
+        <p class="msg" id="d-msg" aria-live="polite"></p>
+        <div id="dailyRes"></div>
       </div>
     </div>
     <div data-pane="news" hidden><div class="list" id="l-news"></div></div>
     <div data-pane="blog" hidden><div class="list" id="l-blog"></div></div>
     <div data-pane="video" hidden><div class="list" id="l-video"></div></div>
     <div data-pane="admin" hidden>
+      <div class="box" style="margin-bottom:22px">
+        <h3 style="margin-bottom:6px">オフショットを追加</h3>
+        <p class="small" style="margin:0 0 14px">写真は自動で軽くしてから保存します（長い辺1600px）。会員だけが見られる非公開の場所に保存されます。</p>
+        <form id="f-photo" novalidate>
+          <div class="row2">
+            <label>メンバー<select id="ph-mem"></select></label>
+            <label>使い道<select id="ph-kind"><option value="daily">毎日の特別おみくじ</option><option value="event">イベントの有料おみくじ</option></select></label>
+          </div>
+          <label>写真（複数選べます）<input id="ph-file" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+          <p class="msg" id="ph-msg" aria-live="polite"></p>
+          <button class="btn" type="submit">アップロード</button>
+        </form>
+        <div class="phgrid" id="l-photos"></div>
+      </div>
+      <div class="box" style="margin-bottom:22px">
+        <h3 style="margin-bottom:6px">イベントの有料おみくじ</h3>
+        <p class="small" style="margin:0 0 14px">期間中だけ、おみくじページに「特別おみくじ」が出ます。会員でなくても購入できます（1回200円から）。</p>
+        <form id="f-event" novalidate>
+          <div class="row2">
+            <label>タイトル<input id="ev-title" maxlength="60" placeholder="例：お正月スペシャル"></label>
+            <label>価格（円）<input id="ev-price" type="number" min="200" max="10000" step="10" value="200"></label>
+          </div>
+          <div class="row2">
+            <label>開始<input id="ev-start" type="datetime-local"></label>
+            <label>終了<input id="ev-end" type="datetime-local"></label>
+          </div>
+          <p class="msg" id="ev-msg" aria-live="polite"></p>
+          <button class="btn" type="submit">イベントを作る</button>
+        </form>
+        <div class="list" id="l-events" style="margin-top:14px"></div>
+      </div>
       <div class="box" style="margin-bottom:22px">
         <h3 style="margin-bottom:14px">新しく投稿する</h3>
         <form id="f-post" novalidate>
@@ -293,6 +379,7 @@ th{background:var(--k);color:#fff}
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="signs.js"></script>
 <script>
 {
 const SB_URL='https://gsyimglkeguawpsgwigm.supabase.co';
@@ -309,7 +396,7 @@ if(!window.supabase){$('#boot').textContent='読み込みに失敗しました�
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
 let user=null,me=null,isAdmin=false,posts=[],recovering=false;
 
-const show=id=>{for(const v of['#v-out','#v-reset','#v-setup','#v-in'])$(v).hidden=v!==id;$('#boot').hidden=true};
+const show=id=>{for(const v of['#v-out','#v-reset','#v-setup','#v-pay','#v-in'])$(v).hidden=v!==id;$('#boot').hidden=true};
 const say=(el,t,ok)=>{el.textContent=t;el.className='msg '+(ok?'ok':'err')};
 const fmtD=d=>{if(!d)return'';const x=new Date(d);return `${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,'0')}.${String(x.getDate()).padStart(2,'0')}`};
 const jp=e=>{const m=(e&&e.message)||'';
@@ -323,7 +410,7 @@ const jp=e=>{const m=(e&&e.message)||'';
 /* ---- auth form ---- */
 let mode='up';
 const setMode=m=>{mode=m;document.querySelectorAll('[data-auth]').forEach(b=>b.setAttribute('aria-selected',b.dataset.auth===m));
- $('#a-btn').textContent=m==='up'?'無料で入会する':'ログイン';$('#a-forgot').hidden=m==='up';$('#a-note').hidden=m!=='up';
+ $('#a-btn').textContent=m==='up'?'登録して入会へ進む':'ログイン';$('#a-forgot').hidden=m==='up';$('#a-note').hidden=m!=='up';
  $('#a-pass').autocomplete=m==='up'?'new-password':'current-password';$('#a-msg').textContent=''};
 document.querySelectorAll('[data-auth]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.auth)));
 $('#f-auth').addEventListener('submit',async ev=>{ev.preventDefault();if(!sb)return;
@@ -357,7 +444,7 @@ $('#f-edit').addEventListener('submit',async ev=>{ev.preventDefault();const nick
 $('#logout').addEventListener('click',async()=>{await sb.auth.signOut()});
 
 /* ---- member area ---- */
-const PANES=[['card','会員証'],['news','お知らせ・先行'],['blog','ブログ'],['video','動画']];
+const PANES=[['card','会員証'],['omikuji','特別おみくじ'],['news','お知らせ・先行'],['blog','ブログ'],['video','動画']];
 let pane='card';
 const drawTabs=()=>{const list=isAdmin?[...PANES,['admin','管理']]:PANES;
  $('#mtabs').innerHTML=list.map(([k,l])=>`<button class="tab" role="tab" type="button" data-p="${k}" aria-selected="${k===pane}">${l}</button>`).join('');
@@ -386,6 +473,65 @@ $('#l-admin').addEventListener('click',async e=>{const b=e.target.closest('[data
  if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='本当に削除';setTimeout(()=>{b.dataset.confirm='';b.textContent='削除'},3000);return}
  const{error}=await sb.from('fc_posts').delete().eq('id',b.dataset.del);if(!error)loadPosts()});
 
+/* ---- 有料会員 ---- */
+const isPaid=async()=>{const{data}=await sb.rpc('fc_is_paid');return data===true};
+const payErr=e=>({stripe_not_configured:'ただいま決済の準備中です。もうしばらくお待ちください。',already_member:'すでに有料会員です。ページを再読み込みしてください。',profile_required:'先に会員証をつくってください。',no_customer:'お支払い情報がまだありません。',login_required:'ログインし直してください。'}[e]||'エラーが発生しました。時間をおいてお試しください。');
+async function callPay(action,extra){const{data,error}=await sb.functions.invoke('senjyu-pay',{body:{action,...(extra||{})}});
+ if(error){let code='';try{code=(await error.context.json()).error}catch(_){}throw new Error(code||'server_error')}return data}
+$('#payBtn').addEventListener('click',async()=>{const b=$('#payBtn');b.disabled=true;say($('#pay-msg'),'決済画面を開いています…',1);
+ try{const d=await callPay('fc-checkout');location.href=d.url}catch(e){say($('#pay-msg'),payErr(e.message));b.disabled=false}});
+$('#logout2').addEventListener('click',async()=>{await sb.auth.signOut()});
+$('#portal').addEventListener('click',async()=>{say($('#pt-msg'),'お手続き画面を開いています…',1);
+ try{const d=await callPay('fc-portal');location.href=d.url}catch(e){say($('#pt-msg'),isAdmin?'管理者アカウントは支払い情報がありません。':payErr(e.message))}});
+async function drawStatus(){const{data:s}=await sb.from('fc_subscriptions').select('status,current_period_end').eq('user_id',user.id).maybeSingle();
+ const st={active:'有料会員',trialing:'有料会員（お試し中）',past_due:'お支払いの確認待ち',canceled:'解約済み'}[s?.status]||(isAdmin?'管理者':'—');
+ $('#c-status').textContent=st+(s?.current_period_end?`（次回更新 ${fmtD(s.current_period_end)}）`:'')}
+
+/* ---- 特別おみくじ ---- */
+const MEMF={RiNA:'rina',HINATA:'hinata','謳歌':'ouka',Cocoa:'cocoa',MEIKO:'meiko',Ruura:'ruura'};
+const MSG={'大吉':'最高の追い風。思いきって一歩を。','中吉':'いい流れ。いつもより少しだけ前へ。','小吉':'小さな幸せを数えるほど、運が積み重なる。','吉':'いつもどおりが、いちばんの開運。','末吉':'後半ほど運が上がる。今日は種をまく日に。'};
+async function photoURL(path,member){if(path){const{data}=await sb.storage.from('offshots').createSignedUrl(path,3600);if(data?.signedUrl)return data.signedUrl}return `img/${MEMF[member]||'rina'}.jpg`}
+async function showDaily(d){const s=SIGNS[d.sign%SIGNS.length],url=await photoURL(d.photo_path,d.member);
+ $('#dailyRes').innerHTML=`<div class="res2"><div class="ph"><img src="${esc(url)}" alt="${esc(d.member)}のオフショット"></div>
+ <div><p class="small" style="margin:0">${esc(fmtD(d.day))} の運勢</p><div class="fz">${esc(d.fortune)}</div><p style="margin:8px 0 14px">${esc(MSG[d.fortune]||'')}</p>
+ <p style="margin:0"><span class="small">今日のラッキーメンバー</span><br><b style="font:600 24px Unbounded,sans-serif">${esc(d.member)}</b></p>
+ <div class="sg"><p class="small" style="margin:14px 0 0">今日の手話「${esc(s.w)}」</p>${signSVG(s)}<p style="margin:6px 0 0;font-size:15px">${esc(s.how)}</p></div></div></div>`}
+$('#drawDaily').addEventListener('click',async()=>{const b=$('#drawDaily');b.disabled=true;
+ const{data,error}=await sb.rpc('fc_draw_daily');b.disabled=false;
+ if(error)return say($('#d-msg'),'引けませんでした。会員の状態を確認してください。');
+ say($('#d-msg'),data.already?'今日はもう引きました。明日また引けます。':'',1);showDaily(data)});
+
+/* ---- 管理：オフショット ---- */
+const SLUG={RiNA:'rina',HINATA:'hinata','謳歌':'ouka',Cocoa:'cocoa',MEIKO:'meiko',Ruura:'ruura','全員':'all'};
+$('#ph-mem').innerHTML=Object.keys(SLUG).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+const shrink=f=>new Promise((ok,ng)=>{const im=new Image();im.onload=()=>{const m=1600,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ng(new Error('encode')),'image/jpeg',.85);URL.revokeObjectURL(im.src)};im.onerror=()=>ng(new Error('read'));im.src=URL.createObjectURL(f)});
+$('#f-photo').addEventListener('submit',async ev=>{ev.preventDefault();const files=[...$('#ph-file').files],mem=$('#ph-mem').value,kind=$('#ph-kind').value,msg=$('#ph-msg');
+ if(!files.length)return say(msg,'写真を選んでください。');let n=0;
+ for(const f of files){try{say(msg,`アップロード中… ${n+1}/${files.length}`,1);const blob=await shrink(f);const path=`${SLUG[mem]}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+  const up=await sb.storage.from('offshots').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+  const ins=await sb.from('fc_photos').insert({member:mem,path,kind});if(ins.error)throw ins.error;n++}catch(e){say(msg,'失敗した写真があります：'+(e.message||e));}}
+ if(n)say(msg,`${n}枚アップロードしました。`,1);ev.target.reset();loadPhotos()});
+async function loadPhotos(){const{data}=await sb.from('fc_photos').select('*').order('created_at',{ascending:false}).limit(60);const L=data||[];
+ if(!L.length){$('#l-photos').innerHTML='<p class="empty">まだ写真はありません。</p>';return}
+ const{data:urls}=await sb.storage.from('offshots').createSignedUrls(L.map(p=>p.path),3600);
+ $('#l-photos').innerHTML=L.map((p,i)=>`<figure><img src="${esc(urls?.[i]?.signedUrl||'')}" alt="${esc(p.member)}" loading="lazy"><figcaption><span>${esc(p.member)}・${p.kind==='event'?'有料':'毎日'}</span><button type="button" data-delph="${esc(p.id)}" data-path="${esc(p.path)}">削除</button></figcaption></figure>`).join('')}
+$('#l-photos').addEventListener('click',async e=>{const b=e.target.closest('[data-delph]');if(!b)return;
+ if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='本当に？';setTimeout(()=>{b.dataset.confirm='';b.textContent='削除'},3000);return}
+ await sb.storage.from('offshots').remove([b.dataset.path]);await sb.from('fc_photos').delete().eq('id',b.dataset.delph);loadPhotos()});
+
+/* ---- 管理：イベントおみくじ ---- */
+$('#f-event').addEventListener('submit',async ev=>{ev.preventDefault();const msg=$('#ev-msg');
+ const title=$('#ev-title').value.trim(),price=parseInt($('#ev-price').value,10),s=$('#ev-start').value,e2=$('#ev-end').value;
+ if(!title)return say(msg,'タイトルを入れてください。');if(!(price>=200&&price<=10000))return say(msg,'価格は200円〜10,000円で入れてください。');
+ if(!s||!e2||new Date(e2)<=new Date(s))return say(msg,'開始と終了の日時を確認してください。');
+ const{error}=await sb.from('fc_omikuji_events').insert({title,price,starts_at:new Date(s).toISOString(),ends_at:new Date(e2).toISOString()});
+ if(error)return say(msg,jp(error));ev.target.reset();$('#ev-price').value=200;say(msg,'作成しました。',1);loadEvents()});
+async function loadEvents(){const{data}=await sb.from('fc_omikuji_events').select('*').order('starts_at',{ascending:false}).limit(30);const L=data||[];const now=Date.now();
+ $('#l-events').innerHTML=L.length?L.map(v=>{const on=v.active&&now>=Date.parse(v.starts_at)&&now<=Date.parse(v.ends_at);return `<article class="item"><div class="meta"><span class="k">${on?'販売中':v.active?'期間外':'停止中'}</span><span>¥${esc(v.price)}</span><span>${esc(new Date(v.starts_at).toLocaleString('ja-JP'))} 〜 ${esc(new Date(v.ends_at).toLocaleString('ja-JP'))}</span></div><h3>${esc(v.title)}</h3><div class="adm-row"><button class="btn ghost sm" type="button" data-tog="${esc(v.id)}" data-on="${v.active?1:0}">${v.active?'販売を止める':'販売を再開'}</button><button class="btn ghost sm" type="button" data-delev="${esc(v.id)}">削除</button></div></article>`}).join(''):'<p class="empty">まだイベントはありません。</p>'}
+$('#l-events').addEventListener('click',async e=>{const t=e.target.closest('[data-tog]'),d=e.target.closest('[data-delev]');
+ if(t){await sb.from('fc_omikuji_events').update({active:t.dataset.on!=='1'}).eq('id',t.dataset.tog);loadEvents()}
+ if(d){if(d.dataset.confirm!=='1'){d.dataset.confirm='1';d.textContent='本当に削除';setTimeout(()=>{d.dataset.confirm='';d.textContent='削除'},3000);return}await sb.from('fc_omikuji_events').delete().eq('id',d.dataset.delev);loadEvents()}});
+
 /* ---- routing ---- */
 async function route(){
  if(!sb)return;
@@ -396,7 +542,11 @@ async function route(){
  const{data:m}=await sb.from('fc_members').select('*').eq('id',user.id).maybeSingle();me=m;
  if(!me){show('#v-setup');return}
  const{data:a}=await sb.from('fc_admins').select('user_id').eq('user_id',user.id).maybeSingle();isAdmin=!!a;
- drawCard();drawTabs();show('#v-in');loadPosts();
+ let paid=await isPaid();
+ if(!paid&&/[?&]paid=1/.test(location.search)){show('#v-pay');say($('#pay-msg'),'お支払いを確認しています…',1);for(let i=0;i<10&&!paid;i++){await new Promise(r=>setTimeout(r,2000));paid=await isPaid()}}
+ if(!paid){$('#pay-hello').textContent=me.nickname+' さん、';if(/[?&]canceled=1/.test(location.search))say($('#pay-msg'),'お申し込みは完了していません。',0);else if(/[?&]paid=1/.test(location.search))say($('#pay-msg'),'お支払いの反映に時間がかかっています。少し待ってから再読み込みしてください。',0);show('#v-pay');return}
+ if(/[?&](paid|canceled)=1/.test(location.search))history.replaceState(null,'',location.pathname);
+ drawCard();drawTabs();show('#v-in');loadPosts();drawStatus();if(isAdmin){loadPhotos();loadEvents()}
 }
 if(sb){sb.auth.onAuthStateChange((evt)=>{if(evt==='PASSWORD_RECOVERY')recovering=true;setTimeout(route,0)});route()}
 }

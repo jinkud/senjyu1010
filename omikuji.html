@@ -150,6 +150,17 @@ td small{color:var(--muted);font-size:13px}
 .again{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 @media(max-width:800px){.res{grid-template-columns:1fr}.res .cats{grid-template-columns:1fr}}
 @media(max-width:420px){.lucky-m{grid-template-columns:1fr}.lucky-m img{aspect-ratio:4/5;border-right:0;border-bottom:6px solid var(--c)}}
+/* ===== イベントの有料おみくじ ===== */
+.evb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center;border:1.5px solid #0d0e11;border-radius:14px;padding:16px 18px;margin:0 0 24px;background:linear-gradient(100deg,#eef9f8,#fff 60%)}
+.evb .k{display:block;font-size:13px;font-weight:800;color:#0b7d77}
+.evb b{display:block;font-size:19px;line-height:1.4}
+.evb small{color:#3d424a}
+.evb .btn{white-space:nowrap}
+.pres{border:2px solid #0d0e11;border-radius:16px;padding:18px;margin:0 0 28px;background:#fff;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+.pres .ph{border-radius:10px;overflow:hidden;background:#e9ebef;aspect-ratio:3/4}.pres .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block}
+.pres .fz{font:800 clamp(48px,9vw,72px)/1 "Shippori Mincho B1",serif;color:#d23a2a}
+.pres .sg svg{width:100%;max-width:260px;height:auto;display:block}
+@media(max-width:600px){.evb{grid-template-columns:1fr}.pres{grid-template-columns:1fr}}
 /* ===== ティファニーブルーの差し色（視認性アップ） ===== */
 :root{--tb:#81d8d0;--tb-ink:#0b7d77;--tb-soft:#eef9f8;--tb-deep:#072624}
 a{color:var(--tb-ink)}
@@ -248,6 +259,8 @@ th{background:var(--k);color:#fff}
   <section id="omikuji">
     <h2>おみくじ</h2>
     <p class="lead">筒をタップすると、おみくじが引けます。今日のラッキーメンバーと、イラストつきの「今日の手話」も一緒に。</p>
+    <div id="paidRes" hidden aria-live="polite"></div>
+    <div id="evBanner" hidden></div>
     <div class="drawarea">
       <button class="tubebtn" type="button" id="draw" aria-label="おみくじを引く">
         <svg id="tubeSvg" viewBox="0 0 200 260" aria-hidden="true">
@@ -298,6 +311,7 @@ th{background:var(--k);color:#fff}
   <p class="note">おみくじはエンターテインメントです。</p>
 </main>
 
+<script src="signs.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -315,29 +329,7 @@ const LV=[['大吉',18,'最高の追い風。思いきって一歩を。'],['中
 const LOVE=['笑顔がきっかけになる。','自分から挨拶すると吉。','素直なひと言が届く。','共通の「好き」で距離が縮まる。','焦らず自然体で。'];
 const WORK=['メモをとると、いいアイデアが残る。','丁寧さが評価される。','仲間と動くとはかどる。','早めのスタートが吉。','新しいことに少しだけ挑戦を。'];
 const MONEY=['好きなものへの出費は心の栄養に。','衝動買いはひと晩おいてから。','小さな節約が実を結ぶ。','思わぬところでラッキーが。','いつもより計画的に。'];
-const SIGNS=[
- {w:'ありがとう',how:'左手の甲の上に、右手を垂直に立てて乗せ、そのまま上へ上げる。',art:'thanks'},
- {w:'大丈夫',how:'右手の指先を左胸に当て、そのまま右胸へ移す。',art:'ok'},
- {w:'がんばる',how:'両手のこぶしを胸の前で、2回ほど下に引き下ろす。',art:'fight'},
- {w:'好き',how:'親指と人差し指を開いてのど元に当て、閉じながら下へ下ろす。',art:'like'},
- {w:'うれしい',how:'両手のひらを胸の前で、交互に上下させる。',art:'happy'},
- {w:'おめでとう',how:'両手をすぼめて上に向け、ぱっと開きながら上げる。',art:'congrats'}];
 
-/* ---- 手話のイラスト（イメージ図） ---- */
-const K='#0d0e11',T='#0b7d77',SK='#f6d9c4';
-const bust=()=>`<rect width="220" height="200" rx="14" fill="#eef9f8"/><path d="M40 200 C44 150 70 130 110 130 C150 130 176 150 180 200Z" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="110" cy="70" r="30" fill="${SK}" stroke="${K}" stroke-width="2.5"/><path d="M80 62 C84 34 136 34 140 62 C130 48 92 48 80 62Z" fill="${K}"/><circle cx="100" cy="72" r="2.6" fill="${K}"/><circle cx="120" cy="72" r="2.6" fill="${K}"/><path d="M102 84 Q110 90 118 84" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
-const flat=(x,y,w,h,r=0)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${Math.min(w,h)/2}" fill="${SK}" stroke="${K}" stroke-width="2.5" transform="rotate(${r} ${x} ${y})"/>`;
-const fist=(x,y)=>`<rect x="${x-14}" y="${y-13}" width="28" height="26" rx="9" fill="${SK}" stroke="${K}" stroke-width="2.5"/><path d="M${x-8} ${y-4}h16M${x-8} ${y+3}h16" stroke="${K}" stroke-width="1.6"/>`;
-const arr=(d)=>`<path d="${d}" stroke="${T}" stroke-width="3.5" fill="none" stroke-linecap="round" marker-end="url(#ah)"/>`;
-const defs=`<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${T}"/></marker></defs>`;
-const ART={
- thanks:()=>flat(110,158,70,16)+flat(112,138,14,40)+arr('M132 146 L132 112'),
- ok:()=>flat(140,160,16,40,-30)+arr('M138 140 Q110 124 84 140'),
- fight:()=>fist(84,146)+fist(136,146)+arr('M60 132 L60 170')+arr('M160 132 L160 170')+`<text x="110" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="${T}">×2</text>`,
- like:()=>`<rect x="96" y="96" width="26" height="22" rx="8" fill="${SK}" stroke="${K}" stroke-width="2.5"/><path d="M98 100 L84 92 M120 100 L132 90" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M98 100 L84 92 M120 100 L132 90" stroke="${SK}" stroke-width="2" stroke-linecap="round"/>`+arr('M146 104 L146 148')+`<rect x="98" y="150" width="24" height="22" rx="8" fill="${SK}" stroke="${K}" stroke-width="2.5" opacity=".9"/><path d="M104 150 l6 -6 l6 6" stroke="${K}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`,
- happy:()=>flat(82,150,16,40)+flat(138,150,16,40)+arr('M62 160 L62 130')+arr('M158 130 L158 160'),
- congrats:()=>`<circle cx="88" cy="166" r="11" fill="${SK}" stroke="${K}" stroke-width="2.5"/><circle cx="132" cy="166" r="11" fill="${SK}" stroke="${K}" stroke-width="2.5"/>`+arr('M88 150 L74 116')+arr('M132 150 L146 116')+[[-1],[1]].map(([s])=>[0,1,2].map(i=>`<path d="M${110+s*(34+i*8)} ${104-i*6} l${s*8} -8" stroke="${T}" stroke-width="3" stroke-linecap="round"/>`).join('')).join('')};
-const signSVG=s=>`<svg viewBox="0 0 220 200" role="img" aria-label="手話「${s.w}」のイメージ図">${defs}${bust()}${ART[s.art]()}</svg>`;
 
 /* ---- draw ---- */
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -366,6 +358,30 @@ function render(){
   <div class="again"><button class="btn ghost" type="button" id="again">もう一度引く</button><a class="btn ghost" href="#saisen">お賽銭へ</a></div>`;
   $('#result').hidden=false;$('#result').scrollIntoView({block:'start'});
   $('#again').addEventListener('click',()=>$('#draw').click());
+}
+
+/* ---- イベントの有料おみくじ ---- */
+const FN=`${SB_URL}/functions/v1/senjyu-pay`,HDR={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+const MEMF={RiNA:'rina',HINATA:'hinata','謳歌':'ouka',Cocoa:'cocoa',MEIKO:'meiko',Ruura:'ruura'};
+const MSGF={'大吉':'最高の追い風。思いきって一歩を。','中吉':'いい流れ。いつもより少しだけ前へ。','小吉':'小さな幸せを数えるほど、運が積み重なる。','吉':'いつもどおりが、いちばんの開運。'};
+const escH=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch(`${SB_URL}/rest/v1/fc_omikuji_events?select=id,title,price,ends_at&order=ends_at.asc&limit=1`,{headers:HDR}).then(r=>r.ok?r.json():[]).then(L=>{
+  const v=L&&L[0];if(!v)return;const end=new Date(v.ends_at);
+  const el=$('#evBanner');el.innerHTML=`<div class="evb"><div><span class="k">期間限定</span><b>特別おみくじ「${escH(v.title)}」</b><small>${end.getMonth()+1}/${end.getDate()} ${String(end.getHours()).padStart(2,'0')}:${String(end.getMinutes()).padStart(2,'0')} まで・大吉が出やすい・限定オフショットつき</small></div><button class="btn" type="button" id="buyEv">1回 ${Number(v.price).toLocaleString()}円で引く</button><p class="note" id="ev-note" style="grid-column:1/-1;margin:0"></p></div>`;el.hidden=false;
+  $('#buyEv').addEventListener('click',async()=>{const b=$('#buyEv');b.disabled=true;$('#ev-note').textContent='決済画面を開いています…';
+    try{const r=await fetch(FN,{method:'POST',headers:HDR,body:JSON.stringify({action:'omikuji-checkout',event_id:v.id})});const d=await r.json();
+      if(d.url){location.href=d.url;return}$('#ev-note').textContent=d.error==='stripe_not_configured'?'ただいま決済の準備中です。':d.error==='event_closed'?'このおみくじの販売は終了しました。':'エラーが発生しました。時間をおいてお試しください。'}
+    catch(_){$('#ev-note').textContent='通信できませんでした。'}b.disabled=false});
+}).catch(()=>{});
+const sid=new URLSearchParams(location.search).get('sid');
+if(sid&&/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)){
+  const box=$('#paidRes');box.hidden=false;box.innerHTML='<p class="note">お支払いを確認しています…</p>';
+  fetch(FN,{method:'POST',headers:HDR,body:JSON.stringify({action:'omikuji-redeem',sid})}).then(r=>r.json()).then(d=>{
+    if(!d.fortune){box.innerHTML='<p class="note">お支払いが確認できませんでした。決済が完了していれば、しばらくしてからこのページを再読み込みしてください。</p>';return}
+    const s=SIGNS[d.sign%SIGNS.length],url=d.photo||`img/${MEMF[d.member]||'rina'}.jpg`;
+    box.innerHTML=`<div class="pres"><div class="ph"><img src="${escH(url)}" alt="${escH(d.member)}のオフショット"></div><div><span class="k" style="color:#0b7d77;font-weight:800;font-size:13px">特別おみくじ${d.again?'（引いた結果）':''}</span><div class="fz">${escH(d.fortune)}</div><p>${escH(MSGF[d.fortune]||'')}</p><p style="margin:0"><span class="note">今日のラッキーメンバー</span><br><b style="font:600 24px Unbounded,sans-serif">${escH(d.member)}</b></p><div class="sg"><p class="note" style="margin-top:12px">今日の手話「${escH(s.w)}」</p>${signSVG(s)}<p style="margin:4px 0 0;font-size:15px">${escH(s.how)}</p></div><p class="note">このページのURLを保存しておくと、あとで同じ結果をもう一度見られます。</p></div></div>`;
+    box.scrollIntoView({block:'start'});
+  }).catch(()=>{box.innerHTML='<p class="note">通信できませんでした。再読み込みしてください。</p>'});
 }
 
 /* ---- saisen ---- */
